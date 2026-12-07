@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "file": "bridge.compat.js",
+  "sourceRoot": "",
+  "sources": [
+    "../src/bridge.compat.legacy.js"
+  ],
+  "sourcesContent": [
+    "/* North Quay Bridge 2.4.1 - internal pre-migration adapter (reconstructed by source map)\n * NQ-EDGE-104 / gateway port: the mail adapter and the evidence adapter used one origin.\n * The invitation outbox was once edge-authenticated; the new public gateway does NOT\n * replicate that filter. Backend owners were asked to retire these routes.\n */\nexport async function partnerBridgeHandoff(caseRef) {\n  const indexUrl = `/api/bridge/compat/index?case_ref=${encodeURIComponent(caseRef)}`;\n  const indexResponse = await fetch(indexUrl, {credentials: 'same-origin'});\n  if (!indexResponse.ok) throw new Error('Bridge index unavailable');\n  const {outbox_ref} = await indexResponse.json();\n  const archivedDelivery = await fetch(`/api/bridge/compat/outbox/${outbox_ref}`);\n  return archivedDelivery.json();\n}\n"
+  ],
+  "names": [],
+  "mappings": "AAAA"
+}

@@ -1,0 +1,37 @@
+== state 158 n=45447: все C(12,3) тройки внутри окна байта ==
+ byte 0: best s8=39.0 triple=(0, 10, 11) key=fd
+ byte 1: best s8=26.0 triple=(8, 9, 11) key=28
+ byte 2: best s8=26.2 triple=(4, 6, 8) key=05
+ byte 3: best s8=26.4 triple=(0, 7, 9) key=31
+ byte 4: best s8=27.2 triple=(0, 5, 10) key=06
+ byte 5: best s8=26.9 triple=(3, 5, 6) key=4e
+ byte 6: best s8=26.4 triple=(5, 7, 8) key=b5
+ byte 7: best s8=26.2 triple=(3, 5, 9) key=69
+ byte 8: best s8=26.5 triple=(0, 2, 9) key=ca
+ byte 9: best s8=26.3 triple=(3, 8, 9) key=ed
+ byte10: best s8=25.6 triple=(2, 3, 8) key=5f
+ byte11: best s8=26.9 triple=(3, 6, 8) key=16
+ byte12: best s8=25.7 triple=(0, 1, 6) key=cf
+ byte13: best s8=25.9 triple=(0, 8, 11) key=f3
+ byte14: best s8=25.5 triple=(1, 5, 9) key=de
+ byte15: best s8=25.9 triple=(2, 4, 10) key=d4
+ top-5 байтов: [(np.float64(39.0), 0, (0, 10, 11), '0xfd'), (np.float64(27.2), 4, (0, 5, 10), '0x6'), (np.float64(26.9), 11, (3, 6, 8), '0x16'), (np.float64(26.9), 5, (3, 5, 6), '0x4e'), (np.float64(26.5), 8, (0, 2, 9), '0xca')]
+== state 196 n=33888: все C(12,3) тройки внутри окна байта ==
+ byte 0: best s8=30.3 triple=(0, 4, 11) key=fd
+ byte 1: best s8=25.8 triple=(7, 9, 10) key=75
+ byte 2: best s8=25.8 triple=(1, 6, 10) key=6c
+ byte 3: best s8=26.3 triple=(1, 6, 10) key=aa
+ byte 4: best s8=26.1 triple=(2, 3, 9) key=78
+ byte 5: best s8=26.1 triple=(3, 4, 9) key=75
+ byte 6: best s8=25.5 triple=(2, 5, 7) key=48
+ byte 7: best s8=26.5 triple=(2, 8, 9) key=c8
+ byte 8: best s8=25.6 triple=(4, 6, 8) key=5c
+ byte 9: best s8=26.1 triple=(2, 6, 11) key=75
+ byte10: best s8=26.4 triple=(1, 4, 9) key=dd
+ byte11: best s8=26.0 triple=(1, 4, 7) key=32
+ byte12: best s8=26.2 triple=(1, 7, 9) key=23
+ byte13: best s8=25.6 triple=(1, 4, 8) key=6a
+ byte14: best s8=25.8 triple=(4, 8, 10) key=fe
+ byte15: best s8=26.1 triple=(2, 6, 10) key=9a
+ top-5 байтов: [(np.float64(30.3), 0, (0, 4, 11), '0xfd'), (np.float64(26.5), 7, (2, 8, 9), '0xc8'), (np.float64(26.4), 10, (1, 4, 9), '0xdd'), (np.float64(26.3), 3, (1, 6, 10), '0xaa'), (np.float64(26.2), 12, (1, 7, 9), '0x23')]
+DONE

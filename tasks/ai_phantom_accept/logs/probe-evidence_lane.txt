@@ -1,0 +1,3 @@
+### GET /api/evidence  [-H X-Registry-Lane: ops-sync]
+{"detail":"session_required"}
+[http=401]

@@ -1,0 +1,27 @@
+══════════ 1. профиль интеграции (кто эти два компонента) ══════════
+{"profile":"partner-intake-v3","channel":"public-edge","request_transport":"HTTP/1.1","connection_policy":"persistent","services":["ingress-gateway","requests-core"],"updated":"2026-10-15"}
+  в заголовках /api/v1/overview спрятан путь монитора:
+Link: </ops/dispatch>; rel="monitor"
+
+══════════ 2. охрана гейтвея: startswith("/ops/") по сырому пути ══════════
+  /ops/dispatch        -> 403 {"code":"ACCESS_DENIED","message":"Доступ к ресурсу ограничен"}
+  ///ops/dispatch      -> 200 {"service":"clearing-dispatch","api_version":2,"routes":{"current_cycle":"/settlement/private/v2/cycles/current","attestation":"/settlement/private/v2/attestations/{reference}","seal":"/settlement/private/v2/cycles/seal"},"transport":"http/1.1","hint":"client route requires edge clearance"}
+
+══════════ 3. карта приватного v2 из dispatch ══════════
+  current_cycle = /settlement/private/v2/cycles/current
+  attestation   = /settlement/private/v2/attestations/{reference}
+  seal          = /settlement/private/v2/cycles/seal
+
+══════════ 4. текущий цикл ══════════
+  {"cycle":"CLR-2610-7842","phase":"pre-seal","reference":"RCP-7842-18","window":"18:00","ledger_revision":417}
+  reference = RCP-7842-18
+
+══════════ 5. аттестация по эталону ══════════
+  {"receipt":"RCP-7842-18","cycle":"CLR-2610-7842","attestation":"5087642680a0062ea7d75507","revision":417}
+
+══════════ 6. печать цикла: аттестация ПОЛНЫМ объектом в теле ══════════
+  без контекста          -> {"code":"ATTESTATION_CONTEXT_INVALID"}
+  полным объектом        -> {"status":"sealed","cycle":"CLR-2610-7842","confirmation":"CTF365{tr4ns1t_d3sync_s34ls_th3_l3dg3r}"}
+
+══════════ 7. флаг ══════════
+CTF365{tr4ns1t_d3sync_s34ls_th3_l3dg3r}

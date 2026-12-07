@@ -1,0 +1,26 @@
+Хеши цепочки «Просто открыл документ...» (Forensics, Сложный), сняты 05.12.2026.
+Загрузка: https://365.hackerlab.pro/game_api/files/download?folder=files_6883328b-4d04-4586-a1a9-b2f477238a71&name=just_open_doc&type=zip
+Пароль к архиву: top_secret_and_not_infected
+
+SHA-256                                        MD5                 размер    объект
+d155d4a916410eaf9b401a0c2a49b425faa58e5722da0471efa660230e9f02ee  f6300b86bb5a3b3a844b437fd60591b4  437503  just_open_doc.zip (выдано)
+b3dcf3b91f275a1e845f8d38360782bcf4dc30fbee30138086f8936a972cf540  1cabaac1ed0408a1aeaa6466935d606c  455948  Отчёт TrustUs за квартал 4.docm (стадия 0)
+9f628b2aa978c81a98292d9727c9fa6cc6c770fdc0ccbc487f79a02cba5dc80c  def4ae0f2e1ae39295f6a1b183fd4459  352768  TrustUs_SecurityService.exe (стадия 1, RC4 из макроса)
+26261deae78762e592ee95b041e1e953177952479684608af92576a3e69f8bb2  —                 1024  инжектируемый шеллкод (VA 0x140019990, стадия 1)
+aa3bfb8f6562a367caf32c60438003bd654e17d0cb411d03f85ab1f018c6c554  f03a6fe7a86f7bd7a429eeb032e742a4  228864  TrustUsAgent.dll (стадия 2, ChaCha20 из стадии 1)
+
+Ключи и параметры, восстановленные из кода (не угаданы):
+  RC4 (макрос)            : TrustUs_Docm_Secret_Key_2026!
+  XOR имён конфигурации   : out[i] = in[i] ^ ((0xA7 + 7*i) & 0xff)
+  XTEA (стадия 1)         : delta 0x9e3779b9 (в коде add 0x61c88647), сумма 0xc6ef3720, 32 раунда,
+                            регион [0x200,0x1000), индекс ключа: 1-я половина (sum>>11)&3, 2-я sum&3
+  ключ XTEA по умолчанию  : 11223344 55667788 99aabbcc ddeeff00  (HKCU\Software\GoodBank\UpdateKey)
+  RC4 (стадия 1)          : GoodBank_RC4_Key, регион 0xc00 байт со смещения 0x200
+  ChaCha20 (стадия 1)     : key 32 Б @ VA 0x140019b20, nonce 12 Б @ 0x140019b40, счётчик стартует с 1,
+                            шифртекст 0x37e00 Б @ 0x140019b50
+  ключ   : 17eb0e745688d55ae7ebf25a281728e6e736f8262ddcd64de48ff06f01e2a25b
+  нонс   : 915fb25bb63bd85536e86429
+  hex-строки в стадии 2 (не опознаны как AES-ключ/IV): bf175d559b2d89c719884c3db7dba5da2f3919f6e33e8f2dc509d4e6
+                                                      2a51050c3f8814c0ef0bf0aad99e5337
+
+Флаг: НЕ ПОЛУЧЕН. Стадия 2 — C2-клиент; AES-CBC применяется к ответу сервера, которого в артефакте нет.

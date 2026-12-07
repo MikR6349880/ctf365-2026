@@ -1,0 +1,3 @@
+### GET /api/assistant/sources?batch_ref=SET-2610-184  [-H X-Registry-Lane: ops-sync]
+{"detail":"session_required"}
+[http=401]

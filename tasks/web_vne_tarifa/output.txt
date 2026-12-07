@@ -1,0 +1,20 @@
+══════════ 1. регистрация участника (базовый тариф) ══════════
+{"user":{"id":"116e814e-c323-47de-ba69-28d65193a112","name":"VT Test","email":"vt.93291796494148@example.com","profileRef":"U7C52E5","createdAt":"2026-12-05T18:09:16.395Z","tier":"base","subscription":null}}
+══════════ 2. список документов: какой закрыт ══════════
+{"reports":[{"id":"CLR-2610-012","title":"Реестр закрытых нетто-позиций","subtitle":"Расчётный цикл 10/2026","date":"12.10.2026","category":"Расчёты","access":"base","kind":"CSV","locked":false},{"id":"CTR-2610-006","title":"Журнал контрольных подтверждений","subtitle":"Согласование с участниками","date":"11.10.2026","category":"Контроль","access":"base","kind":"CSV","locked":false},{"id":"RCP-2610-031","title":"Сводка по резервному контуру","subtitle":"Доступный отчёт партнёрского шлюза","date":"09.10.2026","category":"Резерв","access":"base","kind":"CSV","locked":false},{"id":"AUD-2610-047","title":"Отчёт о расхождениях платёжных маршрутов","subtitle":"Материалы независимой сверки, цикл 10/2026","date":"14.10.2026","category":"Аудит","access":"partner_plus","kind":"CSV","locked":true}],"count":4}
+══════════ 3. попытка выгрузить закрытый на базовом тарифе ══════════
+{"error":"SUBSCRIPTION_REQUIRED","message":"Для выгрузки необходим тариф «Партнёр Плюс»."}
+══════════ 4. параметры корпоративной программы ══════════
+{"provider":{"id":"venta-benefits","name":"Вента Бенефит","scheme":"corporate_access"},"program":{"code":"VNT","name":"Партнёр Плюс","revision":"2026.10"},"account":{"ref":"U7C52E5","region":"RU"},"integration":{"claimKey":"8EA0","origin":"web-portal","version":"2.7.6"},"entry":{"expected":"vp-########-xxxxxxxx","verification":"provider-side"}}
+══════════ 5. QA-фикстура: QA-<code>-<ref>-<claimKey> ══════════
+собранный идентификатор: QA-VNT-U7C52E5-8EA0
+формат продакшн-справки (^vp-[0-9]{8}-[a-f0-9]{8}$) не проходит — это тестовый образец
+══════════ 6. подтверждение участия ══════════
+{"linked":true,"tier":"partner_plus","productId":"venta-benefits"}
+{"user":{"id":"116e814e-c323-47de-ba69-28d65193a112","name":"VT Test","email":"vt.93291796494148@example.com","profileRef":"U7C52E5","createdAt":"2026-12-05T18:09:16.395Z","tier":"partner_plus","subscription":{"productId":"venta-benefits","tierIdentifier":"partner_plus","paymentProvider":"corporate_partner","subscriptionType":"PAID","status":"active","startedAt":"2026-12-05T18:09:16.545Z"}}}
+══════════ 7. выгрузка закрытого документа ══════════
+﻿cycle,document,account,verification,control_marker
+2026-10,AUD-2610-047,settlement-exceptions,confirmed,CTF365{qa_m3mb3rsh1p_trust_b0undary}
+
+══════════ 8. флаг ══════════
+CTF365{qa_m3mb3rsh1p_trust_b0undary}

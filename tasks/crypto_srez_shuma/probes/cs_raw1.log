@@ -1,0 +1,23 @@
+== state 158 RAW (без дескью): top-10 ==
+  sample=174 byte=7 key=0a corr=-0.0218 z=-5.3
+  sample=66 byte=9 key=db corr=+0.0215 z=+5.2
+  sample=62 byte=6 key=8e corr=+0.0204 z=+5.0
+  sample=134 byte=3 key=6e corr=+0.0200 z=+4.9
+  sample=241 byte=0 key=a5 corr=-0.0199 z=-4.8
+  sample=143 byte=2 key=ba corr=+0.0198 z=+4.8
+  sample=269 byte=11 key=cf corr=-0.0195 z=-4.8
+  sample=261 byte=1 key=6f corr=-0.0195 z=-4.8
+  sample=89 byte=12 key=e5 corr=+0.0194 z=+4.7
+  sample=77 byte=10 key=3d corr=-0.0193 z=-4.7
+== state 196 RAW (без дескью): top-10 ==
+  sample=122 byte=6 key=48 corr=+0.0234 z=+4.9
+  sample=54 byte=15 key=89 corr=+0.0226 z=+4.8
+  sample=95 byte=6 key=38 corr=+0.0224 z=+4.7
+  sample=162 byte=5 key=1c corr=+0.0223 z=+4.7
+  sample=148 byte=8 key=e1 corr=+0.0219 z=+4.6
+  sample=310 byte=10 key=87 corr=-0.0219 z=-4.6
+  sample=292 byte=10 key=41 corr=-0.0215 z=-4.5
+  sample=327 byte=0 key=45 corr=-0.0215 z=-4.5
+  sample=296 byte=4 key=5f corr=-0.0214 z=-4.5
+  sample=167 byte=4 key=7b corr=-0.0213 z=-4.5
+DONE

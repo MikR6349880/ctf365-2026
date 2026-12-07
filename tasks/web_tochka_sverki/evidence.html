@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Evidence Repository · Asterion Clearing</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <span>
+        <b>ASTERION</b>
+        <small>CLEARING NETWORK</small>
+      </span>
+    </a>
+    <nav>
+      <a href="/">Обзор</a>
+      <a href="/#status">Статус</a>
+      <a href="/submit">Сообщить об инциденте</a>
+    </nav>
+    <div class="live">
+      <span></span>
+      расчёты остановлены
+    </div>
+  </header>
+
+<main class="shell narrow">
+  <section class="page-head">
+    <span class="eyebrow">INDEPENDENT REVIEW / EVIDENCE REPOSITORY</span>
+    <h1>Репозиторий артефактов</h1>
+    <p>
+      Публикуйте небольшие HTML-артефакты и ссылки на исходные материалы,
+      используемые при регистрации технических наблюдений.
+    </p>
+  </section>
+
+  
+
+  
+
+  
+
+  <section class="panel form-panel">
+    <div class="section-title compact">
+      <span>01</span>
+      <h2>HTML-артефакт</h2>
+    </div>
+    <form method="post" action="/evidence">
+      <label>
+        <span>Содержимое</span>
+        <textarea name="html" rows="12" placeholder="<!doctype html>" required></textarea>
+      </label>
+      <div class="form-foot">
+        <span>Максимальный размер — 20 KB.</span>
+        <button class="btn primary" type="submit">Опубликовать</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel form-panel">
+    <div class="section-title compact">
+      <span>02</span>
+      <h2>Исходный материал</h2>
+    </div>
+    <form method="post" action="/evidence/reference">
+      <label>
+        <span>URL источника</span>
+        <input name="url" placeholder="https://source.example/document" maxlength="500" required>
+        <small class="field-hint">Репозиторий сохраняет ссылку и выдаёт стабильный путь для открытия исходного материала.</small>
+      </label>
+      <div class="form-foot">
+        <span>Поддерживаются HTTP и HTTPS.</span>
+        <button class="btn primary" type="submit">Сохранить ссылку</button>
+      </div>
+    </form>
+  </section>
+</main>
+  <footer>
+    <span>ASTERION / External Audit Workspace</span>
+    <span>Cycle LC-2026-1007 · Restricted</span>
+  </footer>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+06.12.2026, 07:55                                                   Команда — CTF 365
+
+
+
+                                   Поиск заданий…                                                        r6349880
+
+
+
+                                 КОМАНДА / ITMO.III
+
+
+                                              ITMO.III
+                                              Капитан: Igkart
+
+
+                                             Место                   Баллы              Решено   First blood
+                                           #169                    3 400                17/24        0
+
+
+                                  Объявление о поиске участников                                    опубликовано
+
+
+                                             ITMO.III
+                                             4 из 5 участников
+                                    Состав
+                                        yuppii Reverse, Forensics, OSINT
+                                        r6349880 вы Forensics, OSINT, AI-based
+                                        Igkart капитан AI-based
+                                        infibiss AI-based
+                                    Ищем
+           Главная
+                                     Web       Crypto
+
+           Категории
+
+https://365.hackerlab.pro/team                                                                                      1/3
+06.12.2026, 07:55                                                         Команда — CTF 365
+
+                                     Цель - войти строго в топ 3, для этого много работать. Опыт команды: MLE в RnD SberAI,
+           О мероприятии
+                                     Tbank
+
+           Правила
+                                   Так команду видят в «Поиске команды». Объявление ведет капитан Igkart.
+
+
+           Команда
+                                   Заявки в команду                                                                                         9
+           Поиск команды
+                                         LittleChamomile_
+                                                                                                                                   неактуально
+                                         заявка · Web
+
+           Профиль                       yuppii
+                                                                                                                                    в команде
+                                         заявка · Reverse, Forensics, OSINT
+           Настройки
+                                         Daniil01
+                                                                                                                                   неактуально
+                                         заявка · Web, Reverse, Forensics, AI-based
+
+                                   Решение о приеме принимает капитан Igkart. Переписка с кандидатом — у капитана.
+                Telegram-канал
+
+                Чат поддержки    Обзор      Активность
+
+
+
+                                   Вклад участников                                                                                       4/5
+
+                                         Участник                                                    Решено          First blood        Баллы
+
+                                         r6349880 вы                                                        16               —          3 200
+
+                                         yuppii                                                             1                —            200
+
+                                         Igkart                                                             0                —              0
+
+                                         infibiss                                                           0                —              0
+https://365.hackerlab.pro/team                                                                                                                   2/3
+06.12.2026, 07:55                                          Команда — CTF 365
+
+
+
+                                       свободное место
+
+
+                                 Вы в команде «ITMO.III»                                                   Покинуть команду
+
+
+
+
+                                 Прогресс по категориям                                                             17 / 24
+
+                                 Web                                    5/9    Forensics                                3/3
+
+
+                                 Reverse-engineering                    2/3    Binary Exploitation (PWN)                2/2
+
+
+                                 Cryptography                           1/2    OSINT                                    1/2
+
+
+                                 Steganography                          2/2    AI-based                                  1/1
+
+
+
+
+https://365.hackerlab.pro/team                                                                                                 3/3
+

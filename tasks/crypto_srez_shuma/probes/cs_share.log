@@ -1,0 +1,86 @@
+центров-линий: 24 [39, 51, 64, 69, 83, 106, 110, 125, 138, 149, 175, 178, 194, 204, 208, 219, 223, 247, 250, 260, 265, 278, 290, 293]
+state 158: N=56814, линий 24, троек 2024
+== state 158: top-8 chi2 ==
+  (83,290,293) b15 chi2=362
+  (110,175,219) b5 chi2=357
+  (51,149,293) b5 chi2=355
+  (223,260,290) b4 chi2=351
+  (69,175,219) b9 chi2=348
+  (51,260,293) b4 chi2=345
+  (39,138,204) b1 chi2=345
+  (138,223,290) b10 chi2=344
+  (83,290,293) b15 chi2=362 HWkey=cb zHW=-2.7 FWTs8=27.2 fkey=d4
+  (110,175,219) b 5 chi2=357 HWkey=35 zHW=+3.6 FWTs8=28.2 fkey=6e
+  (51,149,293) b 5 chi2=355 HWkey=76 zHW=-3.5 FWTs8=27.2 fkey=9a
+  (223,260,290) b 4 chi2=351 HWkey=4d zHW=-3.0 FWTs8=26.8 fkey=17
+  (69,175,219) b 9 chi2=348 HWkey=dd zHW=-3.6 FWTs8=26.7 fkey=73
+  (51,260,293) b 4 chi2=345 HWkey=89 zHW=-3.3 FWTs8=26.8 fkey=05
+  (39,138,204) b 1 chi2=345 HWkey=c8 zHW=+2.8 FWTs8=26.8 fkey=19
+  (138,223,290) b10 chi2=344 HWkey=c7 zHW=+3.9 FWTs8=26.6 fkey=d3
+  (194,247,265) b10 chi2=344 HWkey=33 zHW=-2.7 FWTs8=26.9 fkey=ad
+  (64,290,293) b 3 chi2=342 HWkey=dd zHW=+4.2 FWTs8=26.2 fkey=61
+  (39,204,278) b 7 chi2=342 HWkey=17 zHW=-3.6 FWTs8=27.1 fkey=de
+  (64,223,260) b 3 chi2=342 HWkey=c8 zHW=-4.0 FWTs8=27.0 fkey=2d
+  (149,175,265) b11 chi2=340 HWkey=ab zHW=+3.5 FWTs8=26.7 fkey=c0
+  (149,208,290) b 9 chi2=340 HWkey=4e zHW=+3.2 FWTs8=26.9 fkey=82
+  (110,219,250) b 1 chi2=340 HWkey=10 zHW=+3.1 FWTs8=25.9 fkey=74
+  (125,149,208) b 6 chi2=340 HWkey=ae zHW=-3.5 FWTs8=27.8 fkey=29
+  (250,260,278) b 4 chi2=339 HWkey=80 zHW=-3.1 FWTs8=26.1 fkey=fc
+  (64,106,149) b 2 chi2=338 HWkey=c8 zHW=-3.1 FWTs8=26.4 fkey=c5
+  (83,260,278) b12 chi2=338 HWkey=af zHW=+3.2 FWTs8=25.9 fkey=69
+  (83,106,223) b 4 chi2=338 HWkey=44 zHW=+3.4 FWTs8=26.2 fkey=f4
+  (138,278,293) b14 chi2=337 HWkey=bc zHW=+3.2 FWTs8=25.9 fkey=16
+  (110,125,265) b14 chi2=337 HWkey=29 zHW=+3.8 FWTs8=26.1 fkey=f8
+  (208,278,293) b14 chi2=336 HWkey=c7 zHW=-4.1 FWTs8=26.7 fkey=32
+  (247,250,265) b12 chi2=335 HWkey=c1 zHW=-3.5 FWTs8=25.9 fkey=47
+  (64,219,223) b15 chi2=335 HWkey=25 zHW=-3.9 FWTs8=26.7 fkey=a2
+  (247,250,293) b14 chi2=335 HWkey=8d zHW=-3.8 FWTs8=26.1 fkey=2d
+  (138,149,175) b 0 chi2=334 HWkey=1e zHW=+3.6 FWTs8=25.8 fkey=87
+  (219,247,278) b11 chi2=334 HWkey=bd zHW=-3.2 FWTs8=26.0 fkey=0d
+  (51,208,219) b 5 chi2=333 HWkey=0e zHW=+3.1 FWTs8=26.3 fkey=66
+  (64,223,278) b12 chi2=333 HWkey=3a zHW=-3.3 FWTs8=25.7 fkey=79
+  (51,110,178) b 2 chi2=333 HWkey=6a zHW=+3.4 FWTs8=26.0 fkey=33
+  (138,223,293) b 7 chi2=333 HWkey=61 zHW=+3.1 FWTs8=26.5 fkey=7c
+state 196: N=42527, линий 24, троек 2024
+== state 196: top-8 chi2 ==
+  (219,260,290) b2 chi2=361
+  (204,219,260) b10 chi2=356
+  (39,208,278) b7 chi2=353
+  (178,208,293) b14 chi2=348
+  (64,110,175) b13 chi2=348
+  (208,278,293) b7 chi2=346
+  (106,138,265) b4 chi2=345
+  (39,51,69) b2 chi2=344
+  (219,260,290) b 2 chi2=361 HWkey=fa zHW=+3.0 FWTs8=26.9 fkey=16
+  (204,219,260) b10 chi2=356 HWkey=be zHW=-3.8 FWTs8=27.7 fkey=15
+  (39,208,278) b 7 chi2=353 HWkey=b0 zHW=+3.1 FWTs8=28.2 fkey=7c
+  (178,208,293) b14 chi2=348 HWkey=76 zHW=-3.5 FWTs8=26.7 fkey=d6
+  (64,110,175) b13 chi2=348 HWkey=11 zHW=-4.4 FWTs8=26.3 fkey=9e
+  (208,278,293) b 7 chi2=346 HWkey=37 zHW=+2.9 FWTs8=26.7 fkey=e9
+  (106,138,265) b 4 chi2=345 HWkey=ab zHW=+3.4 FWTs8=26.2 fkey=d8
+  (39,51,69) b 2 chi2=344 HWkey=a9 zHW=+3.6 FWTs8=27.0 fkey=4a
+  (110,138,290) b 1 chi2=343 HWkey=1a zHW=+3.1 FWTs8=26.7 fkey=80
+  (110,194,223) b 6 chi2=343 HWkey=3d zHW=-3.3 FWTs8=25.7 fkey=36
+  (64,110,223) b 1 chi2=342 HWkey=2e zHW=-4.2 FWTs8=27.8 fkey=bd
+  (106,260,293) b11 chi2=342 HWkey=05 zHW=+3.0 FWTs8=26.0 fkey=7d
+  (149,194,265) b 1 chi2=342 HWkey=ce zHW=+3.3 FWTs8=27.0 fkey=22
+  (125,204,219) b 9 chi2=341 HWkey=ec zHW=-3.2 FWTs8=27.1 fkey=be
+  (204,219,223) b12 chi2=339 HWkey=33 zHW=+3.4 FWTs8=26.9 fkey=4f
+  (64,250,290) b 2 chi2=339 HWkey=03 zHW=-3.8 FWTs8=26.9 fkey=43
+  (106,204,293) b 9 chi2=338 HWkey=6f zHW=-3.8 FWTs8=26.6 fkey=5b
+  (39,138,265) b 2 chi2=338 HWkey=2e zHW=-3.1 FWTs8=28.4 fkey=e6
+  (110,194,260) b 0 chi2=338 HWkey=14 zHW=-3.6 FWTs8=27.0 fkey=13
+  (64,110,265) b 2 chi2=338 HWkey=a6 zHW=+3.3 FWTs8=26.5 fkey=6a
+  (39,204,293) b 9 chi2=338 HWkey=4b zHW=-2.8 FWTs8=25.9 fkey=a7
+  (39,125,208) b 4 chi2=337 HWkey=c0 zHW=+3.6 FWTs8=26.3 fkey=e0
+  (39,83,278) b 9 chi2=337 HWkey=ce zHW=+2.9 FWTs8=26.0 fkey=2c
+  (83,110,175) b 2 chi2=337 HWkey=78 zHW=+3.0 FWTs8=26.1 fkey=42
+  (138,250,265) b 5 chi2=336 HWkey=66 zHW=-3.1 FWTs8=26.6 fkey=f4
+  (110,204,290) b 9 chi2=336 HWkey=e3 zHW=+3.1 FWTs8=27.1 fkey=4c
+  (69,110,204) b12 chi2=336 HWkey=d7 zHW=-3.3 FWTs8=26.9 fkey=cf
+  (64,219,265) b12 chi2=335 HWkey=9a zHW=-3.5 FWTs8=25.7 fkey=30
+  (64,110,208) b 0 chi2=335 HWkey=69 zHW=-3.4 FWTs8=25.5 fkey=6b
+  (106,223,265) b 9 chi2=335 HWkey=d6 zHW=+3.0 FWTs8=25.7 fkey=6f
+  (138,149,250) b 9 chi2=335 HWkey=1b zHW=+2.8 FWTs8=26.7 fkey=f5
+  (149,178,278) b15 chi2=334 HWkey=a4 zHW=+3.6 FWTs8=28.2 fkey=5f
+DONE

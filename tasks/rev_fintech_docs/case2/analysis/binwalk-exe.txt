@@ -1,0 +1,9 @@
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             Microsoft executable, portable (PE)
+409287        0x63EC7         XML document, version: "1.0"
+413696        0x65000         Microsoft executable, portable (PE)
+418516        0x662D4         Copyright string: "CopyrightAttribute"
+680711        0xA6307         XML document, version: "1.0"
+

@@ -1,0 +1,3 @@
+### GET /api/status  []
+{"detail":"session_required"}
+[http=401]

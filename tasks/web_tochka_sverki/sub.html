@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Incident Desk · Asterion Clearing</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <span>
+        <b>ASTERION</b>
+        <small>CLEARING NETWORK</small>
+      </span>
+    </a>
+    <nav>
+      <a href="/">Обзор</a>
+      <a href="/#status">Статус</a>
+      <a href="/submit">Сообщить об инциденте</a>
+    </nav>
+    <div class="live">
+      <span></span>
+      расчёты остановлены
+    </div>
+  </header>
+
+<main class="shell narrow">
+  <section class="page-head">
+    <span class="eyebrow">INDEPENDENT REVIEW / INCIDENT DESK</span>
+    <h1>Сообщить об инциденте</h1>
+    <p>
+      Используйте форму для передачи технического наблюдения группе проверки.
+      Новые записи поступают в очередь дежурного оператора и проходят первичный просмотр
+      в рабочей панели. Обычно это происходит в течение минуты.
+    </p>
+  </section>
+
+  
+    <div class="notice success">
+      <b>Запись принята.</b>
+      <span>ID: <code>INC-5045a88a7d42d60d</code>. Запись передана дежурному оператору на первичный просмотр.</span>
+    </div>
+  
+
+  
+
+  <section class="panel form-panel">
+    <form method="post" action="/submit">
+      <div class="form-grid">
+        <label>
+          <span>Участник расчётов</span>
+          <input name="bank" placeholder="Vesper Bank" maxlength="80" required>
+        </label>
+        <label>
+          <span>Краткая тема</span>
+          <input name="subject" placeholder="Аномалия в маршрутизации" maxlength="120" required>
+        </label>
+      </div>
+      <label>
+        <span>Ссылка на доказательство <small>необязательно</small></span>
+        <input name="evidence_url" placeholder="https://... или /evidence/EV-..." maxlength="500">
+        <small class="field-hint">Для ссылки автоматически формируется краткая карточка источника перед передачей оператору. <a href="/evidence">Репозиторий артефактов</a></small>
+      </label>
+      <label>
+        <span>Техническое описание</span>
+        <textarea
+          name="note"
+          rows="10"
+          placeholder="Опишите наблюдение и шаги воспроизведения..."
+          required
+        ></textarea>
+      </label>
+      <div class="form-foot">
+        <span>Не включайте в сообщение реальные банковские данные и персональную информацию.</span>
+        <button class="btn primary" type="submit">Отправить</button>
+      </div>
+    </form>
+  </section>
+</main>
+  <footer>
+    <span>ASTERION / External Audit Workspace</span>
+    <span>Cycle LC-2026-1007 · Restricted</span>
+  </footer>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
+

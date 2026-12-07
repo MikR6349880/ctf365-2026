@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Operator Login · Asterion Clearing</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <span>
+        <b>ASTERION</b>
+        <small>CLEARING NETWORK</small>
+      </span>
+    </a>
+    <nav>
+      <a href="/">Обзор</a>
+      <a href="/#status">Статус</a>
+      <a href="/submit">Сообщить об инциденте</a>
+    </nav>
+    <div class="live">
+      <span></span>
+      расчёты остановлены
+    </div>
+  </header>
+
+<main class="shell login-shell">
+  <section class="login-card">
+    <span class="eyebrow">OPERATOR CONSOLE</span>
+    <h1>Review access</h1>
+    <p>Только для сотрудников расчётного центра.</p>
+
+    
+
+    <form method="post" action="/admin/login">
+      <input type="hidden" name="next" value="/admin">
+      <label>
+        <span>Operator ID</span>
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>
+        <span>Password</span>
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary wide" type="submit">Войти</button>
+    </form>
+  </section>
+</main>
+  <footer>
+    <span>ASTERION / External Audit Workspace</span>
+    <span>Cycle LC-2026-1007 · Restricted</span>
+  </footer>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
+

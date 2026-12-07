@@ -1,0 +1,71 @@
+# Фактический вывод решения задачи «Квитанция» (Stego, Лёгкий)
+# Дата: 05.12.2026. Команда:
+#   cd extracted && /home/kali/ctf-venv/bin/python solve.py .
+
+=== 1. дешёвый проход (до всякого LSB и масок) ===
+  bank_copy.png: strings -a -> нет
+  bank_copy.png: strings -el -> нет
+  clearing_copy.png: strings -a -> нет
+  clearing_copy.png: strings -el -> нет
+
+=== 2. чанки PNG (служебные данные, дописанное после IEND) ===
+  bank_copy.png:
+     chunk IHDR at offset 0x0000c, length 13
+     chunk IDAT at offset 0x00025, length 65536
+     chunk IDAT at offset 0x10031, length 65536
+     chunk IDAT at offset 0x2003d, length 17388
+     chunk IEND at offset 0x24435, length 0
+     No errors detected in ./bank_copy.png (5 chunks, 98.2% compression).
+  clearing_copy.png:
+     chunk IHDR at offset 0x0000c, length 13
+     chunk IDAT at offset 0x00025, length 65536
+     chunk IDAT at offset 0x10031, length 65536
+     chunk IDAT at offset 0x2003d, length 17963
+     chunk IEND at offset 0x24674, length 0
+     No errors detected in ./clearing_copy.png (5 chunks, 98.2% compression).
+
+=== 3. гипотеза «это штрихкод» — штатными декодерами ===
+  zbarimg bank_copy.png -> ничего (0 символов)
+  zbarimg clearing_copy.png -> ничего (0 символов)
+  zxing-cpp bank_copy.png -> ничего
+  zxing-cpp clearing_copy.png -> ничего
+
+=== 4. попиксельная разница ===
+  размеры: (1440, 1920) vs (1440, 1920)
+  различных пикселей всего: 35421 (1.28%)
+  полоса y  124.. 139, x 1577..1727, пикселей 1435
+  полоса y 1140..1227, x  200..1719, пикселей 33920
+  полоса y 1336..1348, x 1587..1595, пикселей 66
+
+=== 5. маска различий ===
+  сохранена diff_mask.png (область y 1132..1235, x 188..1731, с полем 8/12)
+
+=== 6. чтение флага ===
+  tesseract psm=8   -> 'CTF365{tw0_c0p13s_0n3_s3cr3t}'
+  tesseract psm=13  -> 'CTF365{tw0_c0p13s_0n3_s3cr3t}'
+  tesseract psm=7   -> 'CTF365{tw8_c0p13s_0n3s3cr3t}'
+  tesseract psm=6   -> 'CTF365{tw8_c0p13s_0n3s3cr3t}'
+
+[+] ФЛАГ (OCR): CTF365{tw0_c0p13s_0n3_s3cr3t}
+
+
+=== хеши выданного ===
+352059b933e0a2c535ff77b96b8959ce6fcf7ef5a4218006bd0dba2ed2147d52  evidence/stega_izi.zip
+feac5586edaf693320cd997132d9151d21afd6719aa6d5ac33173314090b7499  extracted/bank_copy.png
+429343e6b5c91eb167380e86ac895683f8e8e8b4fd9202c78f18bd86578019c2  extracted/clearing_copy.png
+f2848f1e92c8237a7ade63df013397b5  evidence/stega_izi.zip
+33d876687d5e387cde27b44d95e3a1f1  extracted/bank_copy.png
+e540d0dbb0519a9c5ce5a85327f87aab  extracted/clearing_copy.png
+
+=== содержимое архива ===
+2026-10-06 12:30:58 .....       149116       135133  clearing_copy.png
+2026-10-06 12:30:58 .....       148541       134762  bank_copy.png
+
+=== контрольная проверка: флаг НЕ читается ни в одном файле по отдельности ===
+  extracted/bank_copy.png: поиск флага в побитовом чтении самого файла: не найден
+  extracted/clearing_copy.png: поиск флага в побитовом чтении самого файла: не найден
+
+=== то же для разницы двух файлов ===
+пикселей в разнице: 35421
+область различий контрольной отметки: y 1140..1227, x 200..1719
+модулей (2 пикселя) в маске: (52, 772) единиц: 8480

@@ -1,0 +1,13 @@
+{
+  "type": "heartbeat",
+  "node": "CLR-EDGE-02",
+  "cycle": "RC-1042",
+  "status": "ready",
+  "queue_depth": 0,
+  "capabilities": [
+    "settlement",
+    "reconciliation",
+    "receipt"
+  ],
+  "software": "settlement-relay/1.4.2"
+}

@@ -1,0 +1,34 @@
+404  /api  22Б  {"detail":"Not Found"}
+404  /api/  22Б  {"detail":"Not Found"}
+404  /api/public  22Б  {"detail":"Not Found"}
+404  /api/public/  22Б  {"detail":"Not Found"}
+404  /api/public/invite  22Б  {"detail":"Not Found"}
+404  /api/public/invites  22Б  {"detail":"Not Found"}
+404  /api/public/onboarding  22Б  {"detail":"Not Found"}
+404  /api/public/mail  22Б  {"detail":"Not Found"}
+404  /api/public/mailbox  22Б  {"detail":"Not Found"}
+404  /api/public/spool  22Б  {"detail":"Not Found"}
+404  /api/public/status  22Б  {"detail":"Not Found"}
+404  /api/public/documents  22Б  {"detail":"Not Found"}
+404  /api/public/case  22Б  {"detail":"Not Found"}
+404  /api/public/cases  22Б  {"detail":"Not Found"}
+404  /api/onboarding  22Б  {"detail":"Not Found"}
+404  /api/invite  22Б  {"detail":"Not Found"}
+404  /api/register  22Б  {"detail":"Not Found"}
+404  /api/auth/register  22Б  {"detail":"Not Found"}
+404  /api/auth/invite  22Б  {"detail":"Not Found"}
+404  /api/partner  22Б  {"detail":"Not Found"}
+404  /api/partners  22Б  {"detail":"Not Found"}
+404  /api/mail  22Б  {"detail":"Not Found"}
+404  /api/spool  22Б  {"detail":"Not Found"}
+404  /redoc  22Б  {"detail":"Not Found"}
+404  /api/openapi.json  22Б  {"detail":"Not Found"}
+404  /docs/oauth2-redirect  22Б  {"detail":"Not Found"}
+404  /static/  22Б  {"detail":"Not Found"}
+404  /static/invite.json  22Б  {"detail":"Not Found"}
+404  /static/mail.mbox  22Б  {"detail":"Not Found"}
+404  /outbox  22Б  {"detail":"Not Found"}
+404  /spool  22Б  {"detail":"Not Found"}
+307  /api/status/  0Б  
+307  /api/session/  0Б  
+401  /api/archive/../status  29Б  {"detail":"session_required"}

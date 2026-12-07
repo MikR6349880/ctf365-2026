@@ -1,0 +1,3 @@
+### GET /api/status  [-H X-Registry-Lane:]
+{"detail":"session_required"}
+[http=401]

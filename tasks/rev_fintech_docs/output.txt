@@ -1,0 +1,2 @@
+35-байтный блок XOR 0x41 -> CTF365{Fl@g_EncrYptEd_w1th_dr0ppeR}
+FLAG: CTF365{Fl@g_EncrYptEd_w1th_dr0ppeR}

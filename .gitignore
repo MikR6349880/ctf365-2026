@@ -1,0 +1,16 @@
+# локальные и секретные материалы — не публикуются
+*.local.md
+*.enc
+*.bundle
+*.pass
+*.key
+id_rsa*
+*.pem
+~$*
+.qwen/
+__pycache__/
+node_modules/
+# рабочие черновики и бэкапы
+*.bak
+*.tmp
+backup-local/

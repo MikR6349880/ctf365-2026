@@ -1,0 +1,27 @@
+000004b0
+1.0.0
+1.3.3.7
+ 2026 
+Accept
+Assembly Version
+Comments
+CompanyName
+FileDescription
+FileVersion
+https://codeby.net/members/zerros.210797/
+InternalName
+LegalCopyright
+m_0x88F1
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+OriginalFilename
+ProductName
+ProductVersion
+R2GUL@RBYT2S###([0-9a-fA-F]+)###R2GUL@RBYT2S
+StringFileInfo
+text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Translation
+UraloBank
+UraloBank.dll
+User-Agent
+VarFileInfo
+VS_VERSION_INFO

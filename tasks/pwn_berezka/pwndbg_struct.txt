@@ -1,0 +1,41 @@
+Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+pid=153106 libc=0x7f7fdb400000 dx=0x5555686d6 dy=0x55503d3be6f6
+PID=153106 struct=0x5555686d6320 Y=0x5555686d6830
+
+[31m[1mpwndbg: [0m[31m[0m[91mloaded 200 pwndbg commands. Type [35mpwndbg [filter][0m[91m for a list.[0m
+[31m[1mpwndbg: [0m[31m[0m[91mcreated 12 GDB functions (can be used with print/break). Type [35mhelp function[0m[91m to see them.[0m
+[Switching to thread 1 (process 153106)]
+0x00007f7fdb52a0cd in read () from ./libc.so.6
+
+===== TELESCOPE struct =====
+[0m00[0m[0m:[0m[0m0000[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6320[0m ◂— 0x10001000100010
+[0m... ↓     10 skipped[0m
+[0m0b[0m[0m:[0m[0m0058[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6378[0m ◂— 0x10000e00100010
+[0m0c[0m[0m:[0m[0m0060[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6380[0m ◂— 0x10001000100010
+[0m... ↓     6 skipped[0m
+[0m13[0m[0m:[0m[0m0098[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d63b8[0m ◂— 0
+[0m... ↓     45 skipped[0m
+[0m41[0m[0m:[0m[0m0208[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6528[0m —▸ [34m0x5555686d6830[0m ◂— 0x55503d3be6f6
+[0m42[0m[0m:[0m[0m0210[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6530[0m ◂— 0
+[0m... ↓     13 skipped[0m
+
+===== TELESCOPE struct+0x280 =====
+[0m00[0m[0m:[0m[0m0000[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d65a0[0m ◂— 0
+[0m... ↓     14 skipped[0m
+[0m0f[0m[0m:[0m[0m0078[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6618[0m ◂— 0x211
+[0m10[0m[0m:[0m[0m0080[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6620[0m —▸ [35m0x7f7fdb618ac8[0m —▸ [34m0x5555686d6b20[0m ◂— 0
+[0m11[0m[0m:[0m[0m0088[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6628[0m —▸ [35m0x7f7fdb618ac8[0m —▸ [34m0x5555686d6b20[0m ◂— 0
+[0m12[0m[0m:[0m[0m0090[0m[0m│[0m[0m[0m [1m   [0m [34m0x5555686d6630[0m ◂— 0x4c4c4c4c4c4c4c4c ('LLLLLLLL')
+[0m... ↓     45 skipped[0m
+
+===== SEARCH Y-pointer в структуре =====
+usage: search [-h] [-t {byte,short,word,dword,qword,pointer,string,bytes,asm}]
+              [-1] [-2] [-4] [-8] [-p] [--asm] [--asmbp] [-x] [-e] [-w]
+              [-s STEP] [-l LIMIT] [-a ALIGNED] [--save] [--no-save] [-n]
+              [--trunc-out]
+              value [mapping]
+search: error: argument mapping: no page which contains "[31m0x5555686d6320+0x400[0m" in its name
+[Inferior 1 (process 153106) detached]
+DONE

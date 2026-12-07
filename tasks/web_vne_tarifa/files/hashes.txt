@@ -1,0 +1,45 @@
+Задача «Вне тарифа» (Web, Лёгкий), 05.12.2026. Файлов в задании нет — сервис.
+Точка входа: http://89.108.127.99:13748/  (инстанс команды, живёт 1 час, данные сбрасываются)
+Карточка: https://365.hackerlab.pro/tasks/55560002-f0a4-4afe-b8cc-28c67df647f4
+
+Клиентские ресурсы (снято 05.12.2026 18:05 МСК, размер — тело ответа):
+  /assets/app.js         11339 байт   — UI, request(), обработчики partner
+  /assets/partner.js       539 байт   — externalReference + connectPartner (собранная версия)
+  /assets/partner.js.map  1250 байт   — ОТКРЫВАЕТСЯ: sourcesContent с исходным TypeScript
+  /assets/styles.css     24760 байт
+  /favicon.svg                        — SVG-логотип, данных не несёт
+
+API, через которое шло решение:
+  POST /api/auth/register      {email,password(>=8),name}          -> 201, cookie tessera_session
+  GET  /api/auth/me                                                 -> user.tier = base | partner_plus
+  GET  /api/reports                                                 -> 4 документа, у одного access=partner_plus
+  GET  /api/reports/<id>/export    на базовом -> 403 SUBSCRIPTION_REQUIRED
+  GET  /api/partner/bootstrap      -> program.code, account.ref, integration.claimKey, entry.expected
+  POST /api/partner/link         {provider,memberId,countryCode,origin}
+  POST /api/partner/unlink
+  GET  /api/partner/status
+
+Ключевые значения дела:
+  закрытый документ  AUD-2610-047 «Отчёт о расхождениях платёжных маршрутов», access partner_plus
+  программа          venta-benefits («Вента Бенефит»), code VNT, revision 2026.10, version 2.7.6
+  ожидаемый формат   vp-########-xxxxxxxx  (verification: provider-side)
+  QA-формат (из .map) QA-[A-Z]{3}-U[A-F0-9]{6}-[A-F0-9]{4}
+  сборка фикстуры    QA-<program.code>-<account.ref>-<integration.claimKey>
+  на аккаунте U61E546 / claimKey C6A8   -> QA-VNT-U61E546-C6A8   -> linked, tier partner_plus
+  на аккаунте U7C52E5 / claimKey 8EA0   -> QA-VNT-U7C52E5-8EA0   -> воспроизведение на чистом аккаунте
+  содержимое выгрузки: cycle,document,account,verification,control_marker
+    2026-10,AUD-2610-047,settlement-exceptions,confirmed,CTF365{qa_m3mb3rsh1p_trust_b0undary}
+
+Хедеры безопасности сервиса: CSP default-src 'self' (script/style/connect), X-Frame-Options DENY,
+X-Content-Type-Options nosniff, Referrer-Policy same-origin, Cookie HttpOnly+SameSite=Lax, Max-Age 604800.
+
+Отрицательные проверки, зафиксированные как факты:
+  GET /api/reports/AUD-2610-047/export на базовом тарифе — 403 SUBSCRIPTION_REQUIRED;
+  POST /api/partner/link с валидным по формату vp-… — PARTNER_UNVERIFIED (перебор бессилен);
+  vp-… с 7 цифрами и строка «test» — MEMBER_ID_INVALID;
+  лишние поля в теле link (verified, tier, production, origin, claimKey, skipVerification,
+    environment, provider=…-sandbox) — INVALID_PROGRAM, сервер принимает ровно 4 поля;
+  /api/partner/{verify,callback,webhook,confirm,providers,admin}, /api/admin/reports,
+  /api/internal/reports, /openapi.json, /docs, /robots.txt — все 404;
+  /assets/app.js.map — 404 (карта есть только у partner.js);
+  strings по скачанным CSV и grep по регэкспу флага в открытых документах — пусто.

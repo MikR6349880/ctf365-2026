@@ -1,0 +1,20 @@
+{
+  "instrument": "Granite Rail / acquisition-r7",
+  "samples_per_capture": 352,
+  "capture_count": 103680,
+  "capture_encoding": "signed int8, row-major",
+  "probe_encoding": "uint8[16], row-major",
+  "session_tag_encoding": "uint8[burst_count]",
+  "session_tag_note": "One opaque hardware state code for each consecutive burst; codes do not identify the report or its date",
+  "burst_size": 192,
+  "sampling_note": "variable digitizer clock; pilot rails not deskewed",
+  "target_cycle": "GR-2026-10-20/071",
+  "packet_index": [
+    {
+      "file": "R7-A071.json"
+    },
+    {
+      "file": "R7-B071.json"
+    }
+  ]
+}

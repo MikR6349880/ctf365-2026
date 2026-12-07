@@ -1,0 +1,84 @@
+# Фактический вывод решения задачи «Агент мониторинга GoodBank»
+# Дата: 05.12.2026. Команда:
+#   python3 solve.py work/x/GoodBank_Monitor.exe
+
+[*] work/x/GoodBank_Monitor.exe: 512328 байт, MD5 eedf9e97e9207fbb67a688ae84a31c33
+
+[1] конфигурация (.rdata, XOR 0x5A):
+    ключ реестра       = 'Software\\GoodBank'
+    имя значения       = 'UpdateKey'
+    целевой процесс    = 'svchost.exe'
+    ключ второго слоя  = 'GoodBank_RC4_Key'
+
+[2] шаблон: VA 0x14001da30 -> файл 0x1c430 (секция .data), 4096 байт
+    immediates в слотах ключа: 0x12=0xdeadbeef, 0x20=0xdeadbeef, 0x29=0xdeadbeef, 0x30=0xdeadbeef
+
+[3] слой 1 (XTEA): 3584 байт, начало 48895c240855488bec4883ec30c645f0
+    слой 1 начинается с ожидаемого пролога: True
+[4] слой 2 (RC4, ключ GoodBank_RC4_Key): 3072 байт, начало 48895c24185556574154415541564157
+
+[5] цель по MD5 имени процесса:
+    MD5('ibank2.exe') = b93157ce490f0e3ee0b3bf94e33f3ff9
+    эталон из условия            = b93157ce490f0e3ee0b3bf94e33f3ff9
+    digest цели найден в коде (да): b93157ce490f0e3ee0b3bf94e33f3ff9
+    извлечено из стековых слотов 0x20..0x58: секрет 37 байт, шифртекст 4a1614683bafc50617a353d2ff068810809e21bb1ed6c1cca8ea974070eb1334c3c459d5c0
+[6] слой 3 (RC4, ключ='ibank2.exe'): b'CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}'
+
+[+] ФЛАГ: CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}
+
+
+=== дополнительные проверки, выполненные по ходу ===
+--- file ---
+work/x/GoodBank_Monitor.exe: PE32+ executable for MS Windows 6.00 (GUI), x86-64, 7 sections
+--- rabin2 -S (секции) ---
+nth paddr          size vaddr          vsize perm flags      type name
+――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――
+0   0x00000400  0x11000 0x140001000  0x11000 -r-x 0x60000020 ---- .text
+1   0x00011400   0xa600 0x140012000   0xb000 -r-- 0x40000040 ---- .rdata
+2   0x0001ba00   0x1c00 0x14001d000   0x3000 -rw- 0xc0000040 ---- .data
+3   0x0001d600   0x1400 0x140020000   0x2000 -r-- 0x40000040 ---- .pdata
+4   0x0001ea00    0x200 0x140022000   0x1000 -rw- 0xc0000040 ---- .fptable
+5   0x0001ec00  0x5c000 0x140023000  0x5c000 -r-- 0x40000040 ---- .rsrc
+6   0x0007ac00    0x800 0x14007f000   0x1000 -r-- 0x42000040 ---- .reloc
+--- exiftool (версионная информация) ---
+Product Version Number          : 2.4.1.108
+Company Name                    : GoodBank Financial Technologies CJSC
+File Description                : GoodBank Corporate Endpoint Monitor Agent
+Product Name                    : GoodBank Enterprise Security Platform
+Product Version                 : 2.4.1.108
+--- сертификат подписи (overlay PKCS#7) ---
+--- MD5 имени цели ---
+b93157ce490f0e3ee0b3bf94e33f3ff9  -
+--- импорты, относящиеся к инъекции и закреплению ---
+1   0x140012000 NONE FUNC ADVAPI32.dll RegSetValueExA
+2   0x140012008 NONE FUNC ADVAPI32.dll GetUserNameA
+3   0x140012010 NONE FUNC ADVAPI32.dll RegCreateKeyExA
+1   0x140012038 NONE FUNC KERNEL32.dll WriteProcessMemory
+2   0x140012040 NONE FUNC KERNEL32.dll ExpandEnvironmentStringsA
+3   0x140012048 NONE FUNC KERNEL32.dll OpenProcess
+4   0x140012050 NONE FUNC KERNEL32.dll CreateToolhelp32Snapshot
+5   0x140012058 NONE FUNC KERNEL32.dll Process32NextW
+6   0x140012060 NONE FUNC KERNEL32.dll Process32FirstW
+8   0x140012070 NONE FUNC KERNEL32.dll VirtualAllocEx
+9   0x140012078 NONE FUNC KERNEL32.dll CreateRemoteThread
+10  0x140012080 NONE FUNC KERNEL32.dll CreateProcessA
+
+=== динамическое подтверждение (Wine 10.0, отдельный префикс) ===
+--- значение, созданное образцом в реестре префикса ---
+
+HKEY_CURRENT_USER\Software\GoodBank
+    UpdateKey    REG_BINARY    4433221188776655CCBBAA9900FFEEDD
+
+--- цепочка инъекции из трассировки +relay ---
+013c:Call KERNEL32.OpenProcess(0000042a,00000000,0000009c) ret=140001aa6
+013c:Call ntdll.NtOpenProcess(7ffffe1ff8c8,0000042a,7ffffe1ff8e0,7ffffe1ff8d0) ret=6fffff64d353
+013c:Ret  ntdll.NtOpenProcess() retval=00000000 ret=6fffff64d353
+013c:Ret  KERNEL32.OpenProcess() retval=00000034 ret=140001aa6
+013c:Call KERNEL32.VirtualAllocEx(00000034,00000000,00001000,00003000,7fff00000040) ret=140001c70
+013c:Ret  KERNEL32.VirtualAllocEx() retval=7fffff1f0000 ret=140001c70
+--- имена API, восстановленные из хэшей импланта (экспорты kernel32.dll от Wine) ---
+0x7040ee75 = kernel32.dll (модуль)
+0x7136fdd6 = OpenProcess
+0x3870ca07 = CloseHandle
+0x6f39e3a1 = K32EnumProcesses
+0xf0a8cf38 = K32GetModuleBaseNameA

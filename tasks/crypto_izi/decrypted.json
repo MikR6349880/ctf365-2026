@@ -1,0 +1,6 @@
+{
+  "heartbeat": "{\n  \"type\": \"heartbeat\",\n  \"node\": \"CLR-EDGE-02\",\n  \"cycle\": \"RC-1042\",\n  \"status\": \"ready\",\n  \"queue_depth\": 0,\n  \"capabilities\": [\n    \"settlement\",\n    \"reconciliation\",\n    \"receipt\"\n  ],\n  \"software\": \"settlement-relay/1.4.2\"\n}",
+  "settlement": "{\"type\":\"settlement\",\"cycle\":\"RC-1042\",\"batch\":\"B-17041\",\"debtor\":\"BANK-ALFA\",\"creditor\":\"PAY-FLOW\",\"currency\":\"RUB\",\"net_amount\":\"1734200.00\",\"status\":\"accepted\"}",
+  "reconciliation": "{\"type\":\"reconciliation\",\"cycle\":\"RC-1042\",\"batch\":\"B-17041\",\"documents\":18,\"balance\":\"0.00\",\"status\":\"matched\"}",
+  "receipt": "{\"type\":\"cycle_receipt\",\"cycle\":\"RC-1042\",\"batch\":\"B-17041\",\"status\":\"approved\",\"audit_token\":\"CTF365{r3us3d_ctr_n0nc3}\"}"
+}

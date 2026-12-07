@@ -1,0 +1,5 @@
+2026-10-14 09:40:41 parser-compat: envelope v2.4 uses file:///app/private/clearing.dtd
+2026-10-14 09:40:41 parser-compat: footer entity expanded for display
+2026-10-14 09:40:42 parser-compat: legacy diagnostic field ledgerProfile detected
+2026-10-14 09:40:42 parser-compat: migration report contained symbolic entity integrationCatalog
+2026-10-14 09:40:42 parser-compat: outbound fetch disabled; compatibility files are local

@@ -1,0 +1,33 @@
+== state 158: N=56814 top-15 первого порядка ==
+  sample=18 model=sbox byte=1 key=f0 corr=-0.0210 z=-5.0
+  sample=0 model=sbox byte=12 key=35 corr=+0.0201 z=+4.8
+  sample=235 model=sbox byte=9 key=d0 corr=-0.0200 z=-4.8
+  sample=310 model=sbox byte=13 key=6a corr=-0.0199 z=-4.7
+  sample=170 model=xor byte=11 key=4f corr=+0.0199 z=+4.7
+  sample=91 model=xor byte=12 key=6a corr=+0.0196 z=+4.7
+  sample=125 model=sbox byte=0 key=37 corr=-0.0195 z=-4.7
+  sample=34 model=sbox byte=12 key=b3 corr=-0.0193 z=-4.6
+  sample=237 model=sbox byte=11 key=52 corr=-0.0193 z=-4.6
+  sample=200 model=sbox byte=6 key=44 corr=+0.0191 z=+4.5
+  sample=190 model=sbox byte=8 key=cc corr=-0.0191 z=-4.5
+  sample=103 model=sbox byte=10 key=51 corr=-0.0190 z=-4.5
+  sample=68 model=sbox byte=8 key=9f corr=-0.0189 z=-4.5
+  sample=262 model=sbox byte=7 key=62 corr=+0.0189 z=+4.5
+  sample=326 model=sbox byte=11 key=5b corr=+0.0187 z=+4.5
+== state 196: N=42527 top-15 первого порядка ==
+  sample=156 model=sbox byte=12 key=54 corr=-0.0244 z=-5.0
+  sample=127 model=sbox byte=6 key=17 corr=+0.0237 z=+4.9
+  sample=260 model=sbox byte=2 key=04 corr=-0.0237 z=-4.9
+  sample=233 model=sbox byte=15 key=66 corr=-0.0227 z=-4.7
+  sample=324 model=sbox byte=7 key=3a corr=-0.0227 z=-4.7
+  sample=178 model=sbox byte=11 key=1b corr=-0.0221 z=-4.6
+  sample=345 model=sbox byte=12 key=69 corr=+0.0221 z=+4.6
+  sample=46 model=xor byte=0 key=f7 corr=-0.0221 z=-4.5
+  sample=293 model=xor byte=2 key=ff corr=+0.0219 z=+4.5
+  sample=293 model=x byte=2 key=00 corr=-0.0219 z=-4.5
+  sample=42 model=sbox byte=8 key=88 corr=+0.0217 z=+4.5
+  sample=258 model=sbox byte=12 key=2d corr=+0.0217 z=+4.5
+  sample=45 model=xor byte=2 key=36 corr=-0.0217 z=-4.5
+  sample=154 model=sbox byte=5 key=3c corr=+0.0216 z=+4.5
+  sample=244 model=sbox byte=8 key=f6 corr=-0.0216 z=-4.5
+DONE

@@ -1,0 +1,57 @@
+$ file files/reserve_line.wav
+reserve_line.wav: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, stereo 48000 Hz
+
+$ sha256sum files/reserve_line.wav
+1f671355c7639dc9271eacbac9714ac2dd9228414a91ab9f177457913b9662e3
+
+$ ffprobe -hide_banner files/reserve_line.wav
+Duration: 00:00:42.00, Start: N/A, bitrate: 1536 kb/s
+Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 2 channels, s16, 1536 kb/s
+
+$ strings -a -n 6 files/reserve_line.wav | grep -E 'CTF365|flag'      # пусто
+$ binwalk files/reserve_line.wav                                       # только RIFF/fmt/data, вложений нет
+$ python3 … LSB по 16 плоскостям (L/R/ALL/DIFF/XOR, fwd/rev, byte/bit) # вхождений 'CTF365{' — 0
+$ steghide extract -sf files/reserve_line.wav -p <20 паролей из легенды> -xf out.bin   # «нет данных, скрытых с этим паролем»
+$ sox files/reserve_line.wav -n remix 1,2 | multimon-ng -t wav -a {DTMF,AFSK1200,FSK9600,MORSE_CW,POCSAG1200} -
+    # общий микс: только шум, ни одного декодированного символа
+
+--- разность каналов ---
+$ python3 -c "L-R по кадрам"
+L-R: max=256 min=-256 rms=169.7   (у L rms=4947.3)
+корреляция L,R = 0.99941
+кадров: 2016000 | чётных D: 2016000 (100.0000%)
+нулевых D: 249001
+топ-20 значений D: [(0, 249001), (-256, 50071), (256, 49817), (254, 36427), (-254, 36080), …]
+всего уникальных D: 257
+
+$ sox analysis/hidden.wav -n stat
+Samples read: 2016000   Length (seconds): 42.000000
+Maximum amplitude: 0.500000   Minimum amplitude: -0.500000
+RMS amplitude: 0.331467        Rough frequency: 1975
+
+$ python3 -c "STFT скрытого трека, окно 100 мс"
+топ-25 частот: [(2250, 180), (210, 98), (1900, 91), (2300, 69), (1620, 66), (1890, 64), (1910, 51), …]
+
+$ python3 -c "мгновенная частота (аналитический сигнал), поиск импульсов 1200 Гц"
+всего импульсов 1200 Гц: 286 | длительность мс: мин 0.1 медиана 8.6 макс 38.9
+импульсов >=4 мс: 242
+интервалы между импульсами, мс: мин 149.4 медиана 150.0 макс 309.5
+строка 1 (VIS-заголовок): 1200…1300…1100…1300…1100 — биты кода режима
+строка 3 (первая строка кадра): 1200(9 мс) 1500(4 мс) 1619(98 мс) 1900(40 мс)
+
+--- PoC ---
+$ python3 solve.py files/reserve_line.wav
+источник: files/reserve_line.wav, 48000 Гц, 2016000 кадров, 42.000 с
+скрытый трек: min -128 max 128 нулей 249001 (12.35%)
+строк SSTV (шаг 150 мс): 238, передача кадра 35.55 с
+кадр: 320x238 -> sstv_frame.pgm (PNG: ffmpeg -i sstv_frame.pgm frame.png)
+строки с максимумом светлого фона: [182, 50, 52, 108, 116, 122, 136, 142, 148, 176, 184, 54]
+
+$ ffmpeg -i sstv_frame.pgm frame.png && xdg-open frame.png
+На кадре: шапка «КЛИРИНГОВЫЙ УЗЕЛ / RESERVE / LINE 02», «СЛУЖЕБНЫЙ КАДР»,
+«Пакет принят. Сверка завершена.», рамка «КОД ПОДТВЕРЖДЕНИЯ» и в ней строка
+CTF365{m0n0_h1d3s_1t}, подвал «ЦИКЛ 2416 / СТАТУС: ОК».
+
+Контрольная пересборка тем же кадром другим методом (Гильберт по БФТ вместо
+подсчёта нулевых переходов, 960 отсчётов на строку) даёт ту же строку —
+см. screenshots/01-frame.png и screenshots/02-flag-line.png.

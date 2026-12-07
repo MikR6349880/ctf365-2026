@@ -1,0 +1,31 @@
+[+] повтор nonce c5adaff4723689ea и counter_start 1 во всех 4 записях -> один keystream на все фреймы
+[+] известный открытый текст: 232 Б + паддинг 24 Б = 256 Б
+
+=== seq 10421 / канал heartbeat ===
+{
+  "type": "heartbeat",
+  "node": "CLR-EDGE-02",
+  "cycle": "RC-1042",
+  "status": "ready",
+  "queue_depth": 0,
+  "capabilities": [
+    "settlement",
+    "reconciliation",
+    "receipt"
+  ],
+  "software": "settlement-relay/1.4.2"
+}
+
+=== seq 10422 / канал settlement ===
+{"type":"settlement","cycle":"RC-1042","batch":"B-17041","debtor":"BANK-ALFA","creditor":"PAY-FLOW","currency":"RUB","net_amount":"1734200.00","status":"accepted"}
+
+=== seq 10423 / канал reconciliation ===
+{"type":"reconciliation","cycle":"RC-1042","batch":"B-17041","documents":18,"balance":"0.00","status":"matched"}
+
+=== seq 10424 / канал receipt ===
+{"type":"cycle_receipt","cycle":"RC-1042","batch":"B-17041","status":"approved","audit_token":"CTF365{r3us3d_ctr_n0nc3}"}
+
+[+] совпадения со строгим регэкспом CTF365\{...\}:
+    канал receipt: CTF365{r3us3d_ctr_n0nc3}
+
+FLAG: CTF365{r3us3d_ctr_n0nc3}

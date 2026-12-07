@@ -1,0 +1,15 @@
+9a2256cd8a0f989c0a99bbe1a380595bfc9b80d945dc66c97d2f4e61f4f608d2  GoodBank_Monitor.exe
+eedf9e97e9207fbb67a688ae84a31c33  GoodBank_Monitor.exe (MD5)
+
+5b524f4d2d28d0f629a37d9e70ea0b747b8be66418ebfcb265b3a1b46efc012d  GoodBank_Monitor.zip
+  (скачан 05.12.2026 с https://365.hackerlab.pro/game_api/files/download?folder=files_91739dbe-b279-4b26-a1fb-d43f189e99c6&name=GoodBank_Monitor&type=zip,
+   HTTP 200, 94897 байт, ZipCrypto, пароль из условия)
+
+ЭТАЛОН ИЗ УСЛОВИЯ — РАЗОБРАН, НЕ РАСХОЖДЕНИЕ:
+  MD5("ibank2.exe") = b93157ce490f0e3ee0b3bf94e33f3ff9.
+  Это не второй вложенный файл (в архиве ровно один GoodBank_Monitor.exe, страница задания
+  https://365.hackerlab.pro/tasks/91739dbe-b279-4b26-a1fb-d43f189e99c6 подтверждает одно вложение).
+  Значение побайтово равно 16 байтам, которые имплант держит на стеке парой movabs и с которыми
+  сравнивает MD5 имени главного модуля каждого процесса. То есть условие прямо называет цель
+  перехвата — клиент «АйБанк» (ibank2.exe). Флаг: CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}
+  (расшифрован RC4 с ключом-именем цели; см. solve.py и writeup.md).

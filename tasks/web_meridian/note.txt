@@ -1,0 +1,4 @@
+Meridian Network / interchange change record 2026-10 / MCL-31
+Legacy import engines still accept v2.4 document headers during the migration period.
+The versioned compatibility bundle is published at /api/documents/compatibility/manifest.json.
+The diagnostics log was retained to document XML resolver behavior during migration.

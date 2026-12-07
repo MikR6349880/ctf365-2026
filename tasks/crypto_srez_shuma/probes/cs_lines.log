@@ -1,0 +1,61 @@
+кластеров-линий: 46
+размеры: [3, 3, 2, 4, 1, 1, 4, 8, 1, 1, 5, 1, 4, 1, 3, 3, 2, 9, 1, 5, 2, 4, 11, 1, 1, 6, 1, 6, 1, 15, 3, 1, 6, 1, 1, 4, 3, 3, 4, 9, 2, 3, 3, 5, 2, 1]
+state 158: N=56814, линий 46, троек 44
+== state 158: top-10 (шумовой score ~26) ==
+  triple=(40,41,42) byte=14 key=62 score=26.8 w=['0xde', '0x6a', '0xc3', '0xe3', '0x51', '0xe1', '0xbd', '0xd4']
+  triple=(32,33,34) byte=4 key=fe score=26.7 w=['0xfe', '0xd1', '0x92', '0x36', '0x41', '0xb2', '0x68', '0xd5']
+  triple=(7,8,9) byte=8 key=9f score=26.6 w=['0xc8', '0x3b', '0xd6', '0xc2', '0xd', '0x2c', '0x73', '0xb9']
+  triple=(21,22,23) byte=0 key=a9 score=26.1 w=['0xf', '0xad', '0xda', '0x83', '0xd2', '0xf7', '0x2f', '0x46']
+  triple=(40,41,42) byte=14 key=da score=26.1 w=['0xb5', '0x8d', '0x33', '0x2a', '0x9b', '0xeb', '0x6', '0x96']
+  triple=(42,43,44) byte=14 key=3d score=26.0 w=['0x87', '0x6', '0x44', '0x7c', '0xe6', '0x12', '0xf7', '0x19']
+  triple=(31,32,33) byte=4 key=97 score=26.0 w=['0xe5', '0x87', '0x1b', '0x96', '0x5f', '0x1a', '0xdd', '0x2b']
+  triple=(31,32,33) byte=4 key=29 score=26.0 w=['0xdd', '0xca', '0x6f', '0x8e', '0x3c', '0x20', '0xc6', '0x18']
+  triple=(40,41,42) byte=14 key=34 score=26.0 w=['0x62', '0x7', '0x95', '0x6b', '0xdb', '0x13', '0x42', '0x5e']
+  triple=(42,43,44) byte=14 key=55 score=25.9 w=['0xd0', '0xc6', '0x5', '0xc1', '0xa3', '0xea', '0xd8', '0xc3']
+  лучший по байту:
+   byte  0: triple=(21,22,23) key=a9 score=26.1
+   byte  1: triple=(27,28,29) key=00 score=24.7
+   byte  2: triple=(23,24,25) key=73 score=25.2
+   byte  3: triple=(3,4,5) key=79 score=25.7
+   byte  4: triple=(32,33,34) key=fe score=26.7
+   byte  5: triple=(0,1,2) key=8e score=25.2
+   byte  6: triple=(22,23,24) key=26 score=25.8
+   byte  7: triple=(28,29,30) key=b9 score=25.4
+   byte  8: triple=(7,8,9) key=9f score=26.6
+   byte  9: triple=(2,3,4) key=ee score=25.6
+   byte 10: triple=(5,6,7) key=6b score=25.8
+   byte 11: triple=(43,44,45) key=2f score=24.9
+   byte 12: triple=(12,13,14) key=7c score=25.4
+   byte 13: triple=(30,31,32) key=0b score=25.4
+   byte 14: triple=(40,41,42) key=62 score=26.8
+   byte 15: triple=(31,32,33) key=27 score=25.5
+state 196: N=42527, линий 46, троек 44
+== state 196: top-10 (шумовой score ~26) ==
+  triple=(12,13,14) byte=2 key=60 score=27.9 w=['0xfd', '0xb3', '0xd5', '0x52', '0x96', '0x3e', '0x6f', '0xe']
+  triple=(12,13,14) byte=2 key=d3 score=27.3 w=['0x39', '0x8', '0x28', '0xff', '0x38', '0x22', '0xb2', '0xf4']
+  triple=(35,36,37) byte=2 key=30 score=26.9 w=['0xcb', '0xe4', '0xbb', '0x5c', '0xae', '0x3c', '0xa6', '0x2a']
+  triple=(41,42,43) byte=4 key=d8 score=26.7 w=['0xab', '0x27', '0x7d', '0x23', '0xd2', '0xa3', '0xb4', '0xf2']
+  triple=(12,13,14) byte=2 key=3f score=26.6 w=['0xb7', '0xa5', '0x3', '0xe1', '0x4f', '0x36', '0xb3', '0x7e']
+  triple=(13,14,15) byte=10 key=e6 score=26.4 w=['0x5c', '0x28', '0xce', '0x45', '0xc1', '0xc5', '0xca', '0x8a']
+  triple=(22,23,24) byte=0 key=b1 score=26.4 w=['0x3a', '0x36', '0xfa', '0x29', '0xba', '0x6f', '0x9b', '0x6d']
+  triple=(12,13,14) byte=2 key=56 score=26.4 w=['0xde', '0x97', '0x3', '0xe4', '0x50', '0xda', '0x2c', '0xc2']
+  triple=(12,13,14) byte=2 key=a8 score=26.3 w=['0x50', '0x96', '0x48', '0x55', '0x93', '0xc1', '0x33', '0xa0']
+  triple=(12,13,14) byte=2 key=c8 score=26.3 w=['0x76', '0x36', '0x4', '0x91', '0xf4', '0x54', '0x43', '0x4a']
+  лучший по байту:
+   byte  0: triple=(22,23,24) key=b1 score=26.4
+   byte  1: triple=(34,35,36) key=c1 score=25.7
+   byte  2: triple=(12,13,14) key=60 score=27.9
+   byte  3: triple=(35,36,37) key=58 score=25.8
+   byte  4: triple=(41,42,43) key=d8 score=26.7
+   byte  5: triple=(30,31,32) key=39 score=25.4
+   byte  6: triple=(35,36,37) key=38 score=25.4
+   byte  7: triple=(9,10,11) key=71 score=25.7
+   byte  8: triple=(38,39,40) key=42 score=25.4
+   byte  9: triple=(9,10,11) key=60 score=25.3
+   byte 10: triple=(13,14,15) key=e6 score=26.4
+   byte 11: triple=(4,5,6) key=3b score=25.7
+   byte 12: triple=(34,35,36) key=0b score=25.1
+   byte 13: triple=(17,18,19) key=0e score=25.1
+   byte 14: triple=(19,20,21) key=ca score=25.9
+   byte 15: triple=(23,24,25) key=e9 score=24.6
+DONE

@@ -1,0 +1,46 @@
+== /tmp/at.html ==
+<title>archive.ph
+captcha">
+CAPTCHA?
+CAPTCHA proves you are a human and gives you temporary access to the web property.
+captcha.render('g-recaptcha', {
+Captcha(fp);
+-- упоминания ника/UUID:
+0
+0
+-- первые ссылки:
+== /tmp/at2.html ==
+<title>archive.ph
+captcha">
+CAPTCHA?
+CAPTCHA proves you are a human and gives you temporary access to the web property.
+captcha.render('g-recaptcha', {
+Captcha(fp);
+-- упоминания ника/UUID:
+0
+0
+-- первые ссылки:
+== пауза 90 с против 429 ==
+== CDX: chatgpt share (одиночный запрос) ==
+<html>
+<head><title>429 Too Many Requests</title></head>
+<body>
+<center><h1>429 Too Many Requests</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+== wayback direct: chatgpt share (повтор) ==
+429 162 https://web.archive.org/web/2026id_/https://chatgpt.com/share/6ad607e3-1e30-83eb-8f3e-12611f43866d
+<title>429 Too Many Requests
+== CDX: platform task uuid (повтор) ==
+<html>
+<head><title>429 Too Many Requests</title></head>
+<body>
+<center><h1>429 Too Many Requests</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+== wayback direct: platform task uuid (повтор) ==
+429 162 https://web.archive.org/web/2026id_/https://365.hackerlab.pro/tasks/6ad607e3-1e30-83eb-8f3e-12611f43866d
+<title>429 Too Many Requests
+DONE

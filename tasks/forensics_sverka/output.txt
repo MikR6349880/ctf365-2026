@@ -1,0 +1,68 @@
+$ sha256sum forza_medium.zip
+d45440d7eca75409b78a47310966bc49a8ca5996c6cd307deb399697979206de
+
+$ file forza_medium.zip
+Zip archive data, made by v2.0 UNIX, extract using at least v2.0, last modified Oct 09 2026 05:42:00, uncompressed size 1174, method=deflate
+
+Состав архива (11 файлов, 3.1 МБ на диске):
+      1174  SHA256SUMS
+       878  acquisition.json
+     20232  rootfs/var/log/settlement-adapter/worker.jsonl
+      6837  rootfs/var/log/settlement-adapter/sync.jsonl
+   1816952  rootfs/var/lib/settlement-adapter/directory.db-wal
+   1253376  rootfs/var/lib/settlement-adapter/directory.db
+        64  rootfs/var/lib/settlement-adapter/inbox/CLR-20261009-C7.sig
+      2742  rootfs/var/lib/settlement-adapter/inbox/CLR-20261009-C7.json
+       113  rootfs/etc/settlement-adapter/sender.pub.pem
+       740  rootfs/etc/settlement-adapter/adapter.toml
+      2946  gateway/ingress.jsonl
+
+$ file rootfs/var/lib/settlement-adapter/directory.db
+SQLite 3.x database, application id 1129075282, user version 3 (0x3), last written using SQLite version 3046001, file counter 2, database pages 306, UTF-8
+$ file rootfs/var/lib/settlement-adapter/directory.db-wal
+SQLite Write-Ahead Log, version 3007000
+
+### flag-sweep по распакованному дереву (стандартный литерал) ###
+$ grep -rEao 'CTF365\{[^}]{1,200}\}' extracted/          # пусто
+$ find extracted/ -type f -exec sh -c 'strings -el "$1" | grep -aoE "CTF365\{[^}]{1,200}\}"' _ {} \;   # пусто
+$ grep -c 'cl34n' directory.db directory.db-wal          # 0 и 0 — содержимое кэша сжато gzip
+положительный контроль регэкспа: printf 'CTF365{TESTCONTROL}' | grep -oE 'CTF365\{[^}]{1,200}\}' -> CTF365{TESTCONTROL}
+
+### итоговый прогон ###
+$ python3 solve.py forza_medium.zip
+исходник: /media/sf_SharedForVM/forza_medium.zip
+[1] распаковано файлов: 11 -> /tmp/forza_jnppgj8b
+[2] сверка SHA256SUMS: OK=10, FAILED=['README.md: FAILED open or read'], предупреждения=['sha256sum: README.md: No such file or directory', 'sha256sum: WARNING: 1 listed file could not be read']
+[3] подпись пакета (Ed25519, signed_representation=inbox-file-bytes): Signature Verified Successfully
+[4] WAL: page_size=4096, кадров=441, коммит-меток=4 -> состояний=6
+[5] сегмент 3 готовился в транзакции pid=3184 tx=1
+    начало транзакции : mono=343.000 с
+    первое чтение     : mono=347.500 с  (WAL: снимок читателя фиксируется здесь)
+    ожидание бюджета  : mono=347.550 с wait -> mono=360.300 с resume
+    segment.prepared  : mono=360.510 с, отправка: mono=362.400 с
+    поколение, актуальное на момент первого чтения: gen=419
+    поколение, актуальное на момент freeze: gen=421
+    s0 gen=417  строка_БД=DE94000000007828400931 запись_кэша=DE94000000007828400931 СОВПАДАЮТ
+    s1 gen=418  строка_БД=DE94000000007828400931 запись_кэша=DE94000000007828400931 СОВПАДАЮТ
+    s2 gen=419  строка_БД=DE74000000003653626827 запись_кэша=DE74000000003653626827 СОВПАДАЮТ <== снимок транзакции
+    s3 gen=420  строка_БД=DE94000000007828400931 запись_кэша=DE94000000007828400931 СОВПАДАЮТ
+    s4 gen=421  строка_БД=DE94000000007828400931 запись_кэша=DE94000000007828400931 СОВПАДАЮТ
+    s5 gen=422  строка_БД=DE41000000008308428695 запись_кэша=DE94000000007828400931 РАСХОЖДЕНИЕ
+[6] поиск CTF365{...} по распакованным gzip-записям кэша во всех состояниях
+    s2  beneficiary/P12/vendor-0002 -> CTF365{cl34n_c4ch3_d1rty_p4ym3nts}
+    всего совпадений 1, уникальных флагов 1
+
+[7] ФЛАГ: CTF365{cl34n_c4ch3_d1rty_p4ym3nts}
+
+### сводка по маркерам сверки во всех состояниях (204 записи кэша в каждом) ###
+s0: решений={'approved': 12, None: 192} | маркеров=0 | тикеты ROUTE-417-* (12)
+s1: маркеров=0 | тикеты ROUTE-417-* (11) + ROUTE-418-* (1)
+s2: маркеров=1 [('beneficiary/P12/vendor-0002', 'CTF365{cl34n_c4ch3_d1rty_p4ym3nts}')] | тикеты ROUTE-419-* (12)
+s3: маркеров=0 | тикеты ROUTE-420-* (10) + ROUTE-419-* (2)
+s4: маркеров=0 | control_marker = null | тикеты ROUTE-421-* (12)
+s5: маркеров=0 | тикеты ROUTE-421-* (12)
+
+### где встречаются спорные IBAN (по всем 204 записям × 6 состояний) ###
+DE74000000003653626827 -> только s2:beneficiary/P12/vendor-0002
+DE94000000007828400931 -> s0, s1, s3, s4, s5 (тот же ключ)
+DE41000000008308428695 -> ни в одной распакованной записи кэша (только строка БД незакоммиченной ген. 422)

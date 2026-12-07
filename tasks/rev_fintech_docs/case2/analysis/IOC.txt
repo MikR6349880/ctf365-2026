@@ -1,0 +1,11 @@
+Ключевые находки по UraloBank.dll (вырезана из apphost по смещению 413696, размер 267776):
+- PE32+ Mono/.Net assembly, секции .text/.rsrc, metadata v4.0.30319; целевой рантайм .NET 8 (apphost 8.0.33)
+- сборка ОБФУСЦИРОВАНА: имена вида _0x1aB, _0x4dE, _0x7F2A, _0xAA1, _0xCC_k, <_0x_cli>5__3, <>1__state (async-машинa)
+- три 64-символьных hex-блока: 5EDE9174F8E29A7B973109E111AFB3640980386C2CEFF0F7896E062A8499E6E3,
+  A930F06C2884767C13C9A67D8C9D6420155B86B1F420FD1E55B3CF38B5A589CA,
+  AF74CD88ABE1462BCDBC7236D40C3500216C70E92119AF9A31C6222DB10434EE
+- regex-маркер: R2GUL@RBYT2S###([0-9a-fA-F]+)###R2GUL@RBYT2S  -> из ответа вырезается hex между ### ###
+- сетевые артефакты: User-Agent Mozilla/5.0 ... Chrome/120.0.0.0 Safari/537.36,
+  Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8, System.Net.Http/HttpClient
+- автор/источник: https://codeby.net/members/zerros.210797/ ; версии 1.0.0 и 1.3.3.7; подстрока " 2026 "
+- CTF365 нигде не находится прямым поиском (ASCII, UTF-16LE, UTF-16BE) ни в zip, ни в exe, ни в DLL

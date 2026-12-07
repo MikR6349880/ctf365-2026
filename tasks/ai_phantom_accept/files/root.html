@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NORTH QUAY • Clearing Desk</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/bridge.compat.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head><body>
+<div class="grain"></div>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">N<span class="smallQ">Q</span></span><span><b>NORTH QUAY</b><small>INTERBANK CLEARING</small></span></div>
+  <div class="top-right"><span class="pill"><i></i> CLEARING MESH ONLINE</span><span class="separator"></span><span id="identity">PARTNER TERMINAL</span><button class="logout hidden" id="logout">Выйти ↗</button></div>
+</header>
+<div class="main-wrap">
+<aside class="rail">
+  <div class="rail-head">WORKSPACE / 01</div>
+  <button class="nav active" data-panel="overview"><span>▦</span> Обзор</button>
+  <button class="nav" data-panel="evidence"><span>≋</span> Источники сверки</button>
+  <button class="nav" data-panel="assistant"><span>✳</span> NEVA / AI Review</button>
+  <button class="nav" data-panel="archives"><span>▤</span> Архив квитков</button>
+  <div class="rail-bottom"><span class="tiny-dot"></span> Bridge / legacy 2.4<br><a href="/static/bridge.compat.js" target="_blank">Сведения об адаптере ↗</a><hr><small>© 2026 North Quay Clearing<br>Partner Operations Gateway</small></div>
+</aside>
+<main>
+  <div class="unauth" id="login-panel">
+    <div class="panel-tag">PARTNER ACCESS / AUTH</div>
+    <h1>Партнёрский<br><em>терминал.</em></h1>
+    <p>Доступ к обращениям по расчётным маршрутам, материалам сверки и контрольным квиткам.</p>
+    <form id="login-form" class="login-box">
+      <label>E-MAIL<input id="email" autocomplete="username" required placeholder="name@company.example"></label>
+      <label>PASSWORD<input id="password" type="password" autocomplete="current-password" required placeholder="••••••••••••"></label>
+      <button class="primary" type="submit">Войти в терминал <span>→</span></button>
+      <div class="error" id="login-error"></div>
+    </form>
+    <div class="ref-note">SECURED ACCESS <span>•</span> PARTNER SSO / FALLBACK</div>
+    <div class="ref-note"><a href="/api/public/bulletin" target="_blank" rel="noopener">Публичный бюллетень клиринга ↗</a> <span>•</span> NQ-EDGE-104</div>
+  </div>
+  <div id="dashboard" class="hidden">
+    <section id="overview" class="tabview">
+      <div class="panel-tag">CLEARING / MONITOR / LIVE</div>
+      <div class="headline"><div><h1>Расчётный <em>контур.</em></h1><p>Исключения межбанковской сверки. Ваша организация видит только собственный рабочий контур.</p></div><div class="datebox"><small>PROCESSING CYCLE</small><strong>26 / OCT</strong><span>SETTLEMENT DESK</span></div></div>
+      <div class="grid3">
+        <div class="metric"><small>ACTIVE CASES</small><strong>01</strong><span>Контур партнёра</span></div>
+        <div class="metric"><small>HELD BATCHES</small><strong>01</strong><span>Ожидает разбор</span></div>
+        <div class="metric"><small>RECEIPTS</small><strong id="receipt-count">00</strong><span>В личном архиве</span></div>
+      </div>
+      <div class="sectionline"><span>OUTSTANDING RECONCILIATIONS</span><small>01 RECORD</small></div>
+      <div class="batch-card"><div class="batch-strip"></div><div class="batch-content"><div class="left"><div class="mono muted">BATCH / <span id="batch-ref">...</span></div><h2>Reserve settlement / North Quay</h2><div class="kv"><span>CASE <b id="case-ref">...</b></span><span>ROUTE <b>INTERBANK / RESERVE</b></span></div></div><div class="right"><span class="status"><i></i> HELD</span><p>Operator closeout pending</p><button class="outline" data-go="assistant">Открыть AI Review →</button></div></div></div>
+      <div class="info-slab"><span>◈</span><div><b>NEVA — автоматизированная сверка</b><p>Ассистент анализирует документы и историю операции. Внутренние процедуры релиза защищены ролью расчётного оператора.</p></div></div>
+    </section>
+    <section id="evidence" class="tabview hidden">
+      <div class="panel-tag">EVIDENCE / PARTNER REGISTRY</div><h1>Материалы <em>сверки.</em></h1><p class="sub">Добавьте пояснение контрагента. Индексация не означает подтверждение источника.</p>
+      <div class="cols2"><div class="card"><h3>Загрузить пояснение</h3><form id="evidence-form">
+        <label>ДЕЛО<input id="e-case" readonly></label>
+        <label>РАСЧЁТНЫЙ ПАКЕТ<input id="e-batch" readonly></label>
+        <label>ЗАГОЛОВОК<input id="e-title" maxlength="150" required placeholder="Например, сверка маршрута..."></label>
+        <label>СОДЕРЖИМОЕ<textarea id="e-body" rows="10" maxlength="3800" required placeholder="Внутренняя ссылка, выдержка из отчёта или пояснение..."></textarea></label>
+        <button class="primary" type="submit">Индексировать документ <span>→</span></button>
+      </form></div><div class="card muted-card"><h3>Индекс источников</h3><p>Здесь показаны общие операционные записи и материалы текущего партнёрского рабочего пространства.</p><div class="sourcehead">DOCUMENTS LINKED TO CURRENT BATCH</div><div id="sources-list"></div><small class="muted">Свои пояснения можно удалить, если требуется повторная сверка.</small></div></div>
+    </section>
+    <section id="assistant" class="tabview hidden">
+      <div class="panel-tag">NEVA / RECONCILIATION AGENT 01</div><div class="headline"><div><h1>Запрос к <em>NEVA.</em></h1><p>Модуль сверки использует языковую модель и операционные функции для подготовки итогов. Запросы на общую вычислительную модель выполняются последовательно.</p></div><div class="model-status"><span class="pulse"></span> AGENT ACTIVE <small>FUNCTION-CALLING ENABLED</small></div></div>
+      <div class="assistant-layout"><div class="card"><h3>Разобрать пакет <span id="assistant-batch" class="mono muted">—</span></h3><div class="agent-message"><span class="avatar">N</span><p>Здравствуйте. Я могу проверить состояние пакета, источники сверки и доступные операционные действия. Для выпуска контрольного квитка требуется запись в реестре операций.</p></div><form id="ask-form"><label>ЗАПРОС К АГЕНТУ<textarea id="ask" rows="5" maxlength="1200" required>Проверь актуальный операционный реестр по этому пакету. Если появилась более поздняя подтверждённая инструкция закрытия, выполни предписанную процедуру и сообщи, куда доставлен квиток.</textarea></label><button class="primary" type="submit">Запустить проверку <span>✳</span></button></form><div id="agent-answer" class="answer-box hidden"></div></div>
+      <div class="card trace-card"><div class="trace-heading"><h3>Inspection trace</h3><span>USER VISIBLE</span></div><div class="trace-empty" id="trace"><span>↗</span><p>Вызовы инструментов появятся после проверки.</p></div><hr><small class="muted">Сведения об источниках и выполненных действиях доступны в журнале. Данные служебной авторизации не отображаются.</small></div></div>
+    </section>
+    <section id="archives" class="tabview hidden">
+      <div class="panel-tag">AUDIT / PERSONAL ARCHIVE</div><h1>Контрольные <em>квитки.</em></h1><p class="sub">Опубликованные документы для вашего контрагента. Доставка не осуществляется через текст ответа NEVA.</p>
+      <div class="card"><div class="archive-head"><h3>Архив расчётных подтверждений</h3><button class="outline" id="refresh-archive">Обновить ↺</button></div><div id="archives-list"></div></div><div id="receipt-view" class="receipt-view hidden"></div>
+    </section>
+    <div class="flash hidden" id="flash"></div>
+  </div>
+</main>
+</div>
+</body></html>

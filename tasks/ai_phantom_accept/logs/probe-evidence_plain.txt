@@ -1,0 +1,3 @@
+### GET /api/evidence  []
+{"detail":"session_required"}
+[http=401]

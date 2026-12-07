@@ -1,0 +1,63 @@
+# Фактический вывод решения задачи «Тихий маршрут» (Forensics, Лёгкий)
+# Дата: 05.12.2026. Команда:
+#   cd extracted && python3 ../solve.py .
+
+=== 1. DNS: куда резолвятся сервисы клиринга ===
+  203.0.113.26     <- crl.infra.clearing.lan, executor.svc.clearing.lan, metrics.svc.clearing.lan, ntp.infra.clearing.lan, ocsp.infra.clearing.lan, policy.svc.clearing.lan, replay.svc.clearing.lan, time.svc.clearing.lan
+
+=== 2. сверка POST /execute с утверждённым реестром ===
+  batch_id=CLR-20261008-A3, dispatch_mode=standard, инструкций: POST 12 / реестр 12
+  РАСХОЖДЕНИЕ TRX-734208 / beneficiary_iban
+     утверждено: PL73137184936704622230616938
+     отправлено: PL18726352490638071045239117
+
+=== 3. статусы транзакции в HTTP-ответах ===
+  кадр 14 t=0.278000000 HTTP 200 {"status":"healthy","node":"executor-02"}
+  кадр 24 t=0.528001000 HTTP 200 {"batch_id":"CLR-20261008-A3","status":"approved","instructions":12}
+  кадр 60 t=1.333004000 HTTP 202 {"batch_id":"CLR-20261008-A3","status":"queued","accepted":12}
+  кадр 92 t=1.979003000 HTTP 200 {"batch_id":"CLR-20261008-A3","status":"held","reason":"operator_stop"}
+
+=== 4. DNS-экфильтрация: сборка частей и base32 ===
+  trx-734205: частей 2/2, base32 80 симв
+     декод: {"id":"TRX-734205","state":"queued","delta":0}
+  trx-734208: частей 4/4, base32 168 симв
+     декод: {"id":"TRX-734208","route":"PL18726352490638071045239117","incident_marker":"CTF365{r0ut3_sw4p_tr4c3d}"}
+     !!! ФЛАГ: CTF365{r0ut3_sw4p_tr4c3d}
+
+=== ИТОГ ===
+  подменённых полей: 1
+  найденных флагов: 1
+  ФЛАГ: CTF365{r0ut3_sw4p_tr4c3d}
+
+
+=== хеши выданного ===
+435edde6d1b41a933852faa97033f023ba8ff612c1b6b188128066d8ec91eaa0  evidence/izi_forza.zip
+12718e082bf368c4fad426c69e5c7cfff9da9b6f721468b681835e5c4fe9d8ce  extracted/gateway_capture.pcap
+9ba8bc5d28acfae08af68b1571b4217cd55afbd6a2bd3f5cf1b90f3d422a6be3  extracted/approved_registry.csv
+
+=== сводка pcap ===
+Number of packets:   96
+File size:           11 kB
+                     Number of packets = 96
+
+=== протокольный микс ===
+
+=== полный список DNS-имён (запросы) ===
+1	executor.svc.clearing.lan
+3	policy.svc.clearing.lan
+5	time.svc.clearing.lan
+7	ocsp.infra.clearing.lan
+65	02-02.mv2wkzbcfqrgizlmorqseorqpuqcaiba.trx-734205.snap.edge-diag.example
+67	01-02.pmrgszbchirfiusyfu3tgnbsga2selbcon2gc5dfei5ce4lv.trx-734205.snap.edge-diag.example
+69	03-04.nzrwszdfnz2f63lbojvwk4rchiregvcggm3dk63sgb2xim27.trx-734208.snap.edge-diag.example
+71	02-04.ge4domrwgm2tenbzga3dgobqg4ytanbvgiztsmjrg4rcyitj.trx-734208.snap.edge-diag.example
+73	01-04.pmrgszbchirfiusyfu3tgnbsga4celbcojxxk5dfei5ceucm.trx-734208.snap.edge-diag.example
+75	04-04.on3ti4c7orzdiyztmr6se7ja.trx-734208.snap.edge-diag.example
+77	metrics.svc.clearing.lan
+79	ntp.infra.clearing.lan
+81	crl.infra.clearing.lan
+83	executor.svc.clearing.lan
+85	replay.svc.clearing.lan
+
+=== контроль: в сыром pcap строки CTF365 нет ===
+подтверждено: нет

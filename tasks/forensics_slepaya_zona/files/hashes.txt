@@ -1,0 +1,45 @@
+Хеши файлов задачи «Слепая зона» (Forensics, Сложный), снято 05.12.2026.
+Загрузка: https://365.hackerlab.pro/game_api/files/download?folder=files_34e925a9-196f-48c8-a185-0be67bf8ac18&name=forza_hard&type=zip
+Пароль к архиву не требовался (без шифрования, метод Deflate).
+
+SHA-256                                        размер   файл
+cc471a86adf4c7955d018cb1417e9aa07cffff523288a6735af39563aa14dec1 1996133 forza_hard.zip (выдано)
+
+--- содержимое архива (сверка с SHA256SUMS.txt внутри: все OK, README.txt в архиве нет) ---
+c0c6c0124ded818962afe2017c1eaac2e29a2a18cc0229bf40c566eaceb95351    802 evidence/acquisition.json
+55487dededd4bf6b338e36268d0037f643c4a98c8b44b7025e9255aa669cf245 385444 evidence/edge_20261016.pcapng
+afd003f21d70e4fb99c0447cf5df867d5581f6e5bc5119d6c7b163a46ec75b2f  14408 evidence/files/libvsc-transport.so
+23021c8bd3762e7b36c29b0737ae4e4eea1fc997edd170f18e0f1c26bcde8dc6    234 evidence/process/maps.txt
+e9443a151c7e70a240d1a01a5a90e630ae16c1e164e1543ee2a04e56975a46c8 1048576 evidence/process/regions/0000559f61200000-0000559f61300000.bin
+eee038b269c09ef8daa6fbf801d642dce0ef42d39c0a7d340b1c9435cd931dc1  524288 evidence/process/regions/00007f3188000000-00007f3188080000.bin
+ca1109f883ee55ba89947a6e601d6ff9247b847f55601d9bb5e2326c57d70f95    818 evidence/service-journal.txt
+b8faa6e0ef6d1286d8f8f1e669bdd0eeef5f1b3bc621aeebfafb993955bc6a04    438 evidence/siem/case-status.json
+9a1f6a0d41b8f94c92797f4cf67e44864e285f26f1edac70cefdc7252bb5b957    870 evidence/siem/detection-rules.yaml
+d14c08a6be325129be8e77febbf4512ca3951321da93b1e4da0f137b6484e807    390 evidence/siem/exception-list.csv
+bd1538dae012cbfa8203eeb21199122760b7b8b5c5cc37726e49115b7e672b45    698 evidence/siem/host-activity.jsonl
+13adb34a8089eecb7119e2b2aae38392d55efc0a0ba6c57056107c00946eccf1   6535 evidence/siem/network-flows.jsonl
+d840bbf3c284b5e6a8de2a7491b513478df89ba28ab637da75bad15c713e7b30   3531 evidence/siem/rule-evaluations.jsonl
+1411                                                                   SHA256SUMS.txt (14 строк)
+
+--- контрольные суммы восстановленных данных ---
+b917b5d8cbe1b1c81735e4cf8fbbb4b258e089d5a28105af0e3b661c7373d8d0  471040 RCL-20261016-0042.tar   (совпало с manifest)
+31dbf8474f51ea10151bce558e053a9810871ab4fbf4bb9e47fd8c4687df721b  170039   stored (сжатый) вариант того же tar
+89779dfdf8d8517c785a9c8a04df587880d4f41d20ab119336e8cbbf18310753   10240 diagnostics.tar          (совпало с manifest)
+51b44f30daf1483364c8ca84375b579250c8fc86da6b32723a6ed51028751f66    251   stored вариант diagnostics.tar
+bb8549c10e4154b524f3523db6768b5f97945e363e5f33cd49a85385e5901a5f   8192   словарь ZSTD id=1289497496
+
+libvsc-transport.so: ELF 64-bit shared object, x86-64, dynamically linked, stripped,
+BuildID sha1 = 8944f46462c453051327a00be9bfd701034adc25; экспорт один — vsc_plugin_v1.
+
+Ключевые значения дела:
+  узел vs-settle-03, процесс vsc-agent pid 4381, build 3.2.7, профиль edge-events
+  канал: wss://telemetry.vsc-support.example/v2/edge/events -> 198.51.100.73:443
+  сессия vsc: sid d93024c9ae58d2cc, эпохи 0 -> 1 -> 2 (rekey, барьеры c2s 26/71, s2c 8/13)
+  экфильтровано: RCL-20261016-0042.tar (471040 Б, 3600 строк реестра) и diagnostics.tar
+  флаг в RCL-20261016-0042/handover.json, поле control_mark
+
+Отрицательные проверки, зафиксированные как факты:
+  дешёвый проход (strings -a, strings -el, grep по регэкспу флага) по всему дереву — пусто;
+  binwalk по обоим регионам памяти и по pcapng — ни одной сигнатуры;
+  в pcapng нет ни одного кадра, помеченного как alert: обе детекции по flow-канону
+  дают matched=false для всех 14 потоков.

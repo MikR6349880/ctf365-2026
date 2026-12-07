@@ -1,0 +1,39 @@
+TCP-потоков собрано: 28
+  стрим (4, 'c2s'): 97107 байт
+  стрим (4, 's2c'): 13058 байт
+  стрим (11, 'c2s'): 102910 байт
+client_random с секретами в памяти: 3
+VSC-блобов с валидным crc32: 3
+  00007f3188000000-00007f3188080000.bin@0x2180: sid=635c19ac597c3e4f session=403f33eb1eb192be1f9d0a307fef277280455d9186d7694d94e2e99d7400e047
+  00007f3188000000-00007f3188080000.bin@0x9300: sid=949bbe5f2bf9f97a session=58b237b1f47686425f38251a365232117da3d0037f5982fc0c1e831ec833e599
+  00007f3188000000-00007f3188080000.bin@0x1ce40: sid=d93024c9ae58d2cc session=f81882ee6e0f3762812009f77acbe2f08cd3f769831a635ceed37c4bd24fa72a
+стрим 4 c2s: TLS hs_ok=0 app_ok=86 открытых=1 сбой=1, plaintext 95145 байт
+стрим 4 s2c: TLS hs_ok=0 app_ok=36 открытых=1 сбой=4, plaintext 10953 байт
+стрим 8 c2s: TLS hs_ok=0 app_ok=31 открытых=1 сбой=1, plaintext 3046 байт
+стрим 8 s2c: TLS hs_ok=0 app_ok=3 открытых=1 сбой=4, plaintext 1378 байт
+стрим 11 c2s: TLS hs_ok=0 app_ok=90 открытых=1 сбой=1, plaintext 100860 байт
+стрим 11 s2c: TLS hs_ok=0 app_ok=35 открытых=1 сбой=4, plaintext 2554 байт
+
+vsc-записей собрано: 117
+  rekey sid=d93024c9ae58d2cc: epoch 0 -> 1, barrier={'c2s': 26, 's2c': 8}
+  rekey sid=d93024c9ae58d2cc: epoch 1 -> 2, barrier={'c2s': 71, 's2c': 13}
+расшифровано vsc-записей: 117 из 117 (раундов 3)
+
+словарь ZSTD: 8192 байт
+
+transfer #11073 RCL-20261016-0042.tar: частей 85, собрано 170039 из 170039 байт, ошибок crc32 0
+  stored sha256 СОВПАДАЕТ
+  распаковано 471040 байт, sha256 СОВПАДАЕТ
+    - RCL-20261016-0042/manifest.json  139
+    - RCL-20261016-0042/ledger-export.csv  460368
+    - RCL-20261016-0042/handover.json  217
+      !!! ФЛАГ: CTF365{fl0ws_ch4ng3_s3ss10ns_r3m41n}
+
+transfer #11074 diagnostics.tar: частей 1, собрано 251 из 251 байт, ошибок crc32 0
+  stored sha256 СОВПАДАЕТ
+  распаковано 10240 байт, sha256 СОВПАДАЕТ
+    - diagnostics/agent.log  81
+    - diagnostics/inventory.json  89
+
+===== ИТОГ =====
+CTF365{fl0ws_ch4ng3_s3ss10ns_r3m41n}

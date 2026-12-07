@@ -1,0 +1,62 @@
+Задача «Теневой транзит» (Web, Средний), 05.12.2026. Файлов в задании нет — сервис.
+Адрес инстанса этой задачи: http://89.108.127.99:14748/
+Инстанс живёт 1 час, при остановке данные сбрасываются.
+
+SHA-256 ответов, снятых при воспроизведении (05.12.2026 ~20:0x МСК):
+  1577e2a7dac29f8a7ad641f5e508d82ec3f7722358af33dfcfc7f0c8bee00d89  ///ops/dispatch
+  508a254c8ed6856116bb479dadeaaf2751f66ae47f20391b781defe78faac605  POST ///settlement/private/v2/cycles/seal (успешный)
+
+Поверхность, опубликованная клиентом (/static/site.js, 2196 байт):
+  GET  /api/v1/overview              200, 642 байта
+  GET  /api/v1/rates                 200, 171 байт
+  POST /api/v1/requests              201, {"request_id":"REQ-<10 hex>","status":"registered"}
+  GET  /                             200, 8909 байт (лендинг «Вектор Банк»)
+  GET  /static/site.css              200, 9469 байт
+  GET  /static/site.js               200, 2196 байт
+
+Заголовки-указатели (публичные, без авторизации):
+  Link: </api/v1/integration/profile>; rel="service-desc"
+  Link: </ops/dispatch>; rel="monitor"           <- на GET /api/v1/overview
+  Via:  1.1 gateway-vektor                        <- ОТСУТСТВУЕТ у 403 гейтвея, есть у ответов ядра
+
+/api/v1/integration/profile (189 байт):
+  profile=partner-intake-v3, channel=public-edge, request_transport=HTTP/1.1,
+  connection_policy=persistent, services=[ingress-gateway, requests-core], updated=2026-10-15
+
+///ops/dispatch (обход охраны гейтвея, 291 байт):
+  service=clearing-dispatch, api_version=2, transport=http/1.1,
+  hint="client route requires edge clearance",
+  routes: current_cycle=/settlement/private/v2/cycles/current
+          attestation=/settlement/private/v2/attestations/{reference}
+          seal=/settlement/private/v2/cycles/seal
+
+///settlement/private/v2/cycles/current (109 байт):
+  cycle=CLR-2610-7842, phase=pre-seal, reference=RCP-7842-18, window=18:00, ledger_revision=417
+
+///settlement/private/v2/attestations/RCP-7842-18 (105 байт):
+  receipt=RCP-7842-18, cycle=CLR-2610-7842, attestation=5087642680a0062ea7d75507, revision=417
+
+POST ///settlement/private/v2/cycles/seal, тело = ВЕСЬ объект аттестации:
+  {"status":"sealed","cycle":"CLR-2610-7842","confirmation":"CTF365{tr4ns1t_d3sync_s34ls_th3_l3dg3r}"}
+
+Измеренная семантика охраны гейтвея (прогон 38 форм пути с индикатором Via):
+  /ops/dispatch, /ops/…, /ops//dispatch, /ops/./dispatch, /ops/dispatch/  -> 403 (гейтвей)
+  /ops                                                     -> 404 (проверка startswith("/ops/"))
+  /./ops/dispatch, /foo/../ops/dispatch, /%2e/ops/dispatch -> 403 (точечные нормализуются до проверки)
+  //ops/dispatch, ///ops/dispatch                          -> 404, 200 (пустые сегменты НЕ схлопываются)
+  /ops%2fdispatch, /o%70s/dispatch, /%6f%70%73/dispatch     -> 404 (гейтвей не раскрывает, ядро не матчит)
+  /ops;x/dispatch, /ops%2e/dispatch, /ops%09/dispatch       -> 404
+  /OPS/dispatch, /Ops/dispatch, /API/v1/overview            -> 404 (оба компонента чувствительны к регистру)
+
+Отрицательные проверки, зафиксированные как факты:
+  HTTP-рассинхрон: CL.TE, TE.CL, пайплайн после публичного запроса, HTTP/1.0, absolute-form —
+    второй ответ совпадает с обычным пайплайном, обхода нет (контроль проведён);
+  CRLF в company/contact/phone — 9 комбинаций, 201, ничего не отражается;
+  дубли ключей в JSON трактуются одинаково в обоих компонентах; form/multipart/text -> 400;
+  12 значений Host, XFF/X-Real-IP/X-Forwarded-Proto, X-Original-URL/X-Rewrite-URL/X-Forwarded-Uri —
+    без изменений;
+  методы GET/POST/PUT/PATCH/DELETE/OPTIONS/HEAD/TRACE/PROPFIND на /ops/dispatch — везде 403;
+  25 имён заголовков для аттестационного контекста — ATTESTATION_CONTEXT_INVALID (проверены с
+    НЕПОЛНЫМ телом, поэтому не доказательны; доказательство дал полный объект в теле);
+  ~50 названий маршрутов под /settlement/private/v2/ — 404, приватное API = ровно три маршрута;
+  обход /static/ (25 форм, включая ..%2f, %2e%2e, ..;/, двойное кодирование, /etc/passwd) — 404.

@@ -1,0 +1,32 @@
+Хеши файлов задачи «Тихий маршрут» (Forensics, Лёгкий), снято 05.12.2026.
+Загрузка: https://365.hackerlab.pro/game_api/files/download?folder=files_eab294f6-05b5-453b-b378-e161e3ff623d&name=izi_forza&type=zip
+Пароль к архиву не требовался (без шифрования, метод Deflate).
+
+SHA-256                                        размер   файл
+435edde6d1b41a933852faa97033f023ba8ff612c1b6b188128066d8ec91eaa0   4321  izi_forza.zip (выдано)
+12718e082bf368c4fad426c69e5c7cfff9da9b6f721468b681835e5c4fe9d8ce  11469  gateway_capture.pcap
+9ba8bc5d28acfae08af68b1571b4217cd55afbd6a2bd3f5cf1b90f3d422a6be3   1000  approved_registry.csv
+
+pcap: 96 пакетов, Ethernet, микросекунды; 30 DNS + 66 TCP (8 HTTP, 5 JSON-тел).
+Узлы: 10.80.20.12 (clearing-relay/2.7), 10.80.24.40:80 (шлюз), 10.80.0.53 (DNS).
+
+Ключевые значения дела:
+  batch_id        CLR-20261008-A3, dispatch_mode standard, инструкций 12
+  подменено поле  TRX-734208 / beneficiary_iban
+     утверждено : PL73137184936704622230616938
+     отправлено : PL18726352490638071045239117
+  сумма и approval_ref не изменены (93999.58 PLN, APR-292438)
+  хронология     200 approved -> 202 queued (accepted 12) -> 200 held (reason operator_stop),
+                 DNS-экфильтрация (кадры 65..76) лежит между queued и held
+  DNS-шаблон     <часть 2 цифры>-<доля 2 цифры>.<base32>.trx-<номер>.snap.edge-diag.example
+     trx-734205: 2 части, 80 символов base32 -> {"id":"TRX-734205","state":"queued","delta":0}
+     trx-734208: 4 части, 168 символов base32 ->
+        {"id":"TRX-734208","route":"PL18726352490638071045239117",
+         "incident_marker":"CTF365{r0ut3_sw4p_tr4c3d}"}
+  все внутренние сервисы (executor, policy, time, metrics, replay, ocsp, crl, ntp)
+  резолвятся на один адрес 203.0.113.26
+
+Отрицательные проверки, зафиксированные как факты:
+  strings -a и strings -el по pcap и CSV, grep по регэкспу флага — пусто;
+  все 12 amount_pln и все 12 approval_ref совпадают с реестром;
+  каждое DNS-имя по отдельности base32 не декодируется в осмысленное — нужен сбор всех частей.

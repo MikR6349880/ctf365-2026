@@ -1,0 +1,54 @@
+Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+pid=183598 libc=0x7f25d0e00000 heap=0x55558d860000 dy=0x55558d861 y_page=0x55558d861000
+PID=183598
+
+[31m[1mpwndbg: [0m[31m[0m[91mloaded 200 pwndbg commands. Type [35mpwndbg [filter][0m[91m for a list.[0m
+[31m[1mpwndbg: [0m[31m[0m[91mcreated 12 GDB functions (can be used with print/break). Type [35mhelp function[0m[91m to see them.[0m
+[Switching to thread 1 (process 183598)]
+0x00007f25d0f2a0cd in read () from ./libc.so.6
+
+===== TCACHE =====
+[35mtcache is pointing to: [33m0x55558d861020[0m[35m for thread [33m1[0m[35m[0m
+{
+  num_slots = {0x10 <repeats 46 times>, 0xf, 0x10 <repeats 29 times>},
+  entries = {0x0 <repeats 46 times>, 0x55558d861530, 0x0 <repeats 29 times>},
+}
+
+===== BINS =====
+[34mtcachebins[0m
+[33m0x300[0m[33m [  1][0m: [34m0x55558d861530[0m ◂— 0
+[34munsortedbin[0m
+[33mall[0m:         [34m0x55558d861310[0m —▸ [35m0x7f25d1018ac8[0m ◂— [34m0x55558d861310[0m
+[34msmallbins[0m
+[33mempty[0m
+[34mlargebins[0m
+[33mempty[0m
+
+===== HEAP =====
+[33mAllocated chunk[0m | [33mPREV_INUSE[0m
+Addr: [34m0x55558d860000[0m
+Size: 0x1010 (with flag bits: 0x1011)
+
+[33mAllocated chunk[0m | [33mPREV_INUSE[0m
+Addr: [34m0x55558d861010[0m
+Size: 0x300 (with flag bits: 0x301)
+
+[32mFree chunk (unsortedbin)[0m | [33mPREV_INUSE[0m
+Addr: [34m0x55558d861310[0m
+Size: 0x210 (with flag bits: 0x211)
+[91mfd[0m: 0x7f25d1018ac8
+[91mbk[0m: 0x7f25d1018ac8
+
+[32mFree chunk (tcachebins)[0m
+Addr: [34m0x55558d861520[0m
+Size: 0x300 (with flag bits: 0x300)
+[91mfd[0m: 0x55558d861
+
+[31mTop chunk[0m | [33mPREV_INUSE[0m
+Addr: [34m0x55558d861820[0m
+Size: 0x207e0 (with flag bits: 0x207e1)
+
+[Inferior 1 (process 183598) detached]
+DONE

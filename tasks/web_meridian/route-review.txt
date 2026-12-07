@@ -1,0 +1,6 @@
+Interchange migration / route review 31
+Before: both signature validation and booking selected the sole Operations/Instruction.
+After: archive replay retains issuer-signed records for documentary continuity.
+The current booking instruction is held separately in the imported operations register.
+Audit replay should compare the signed reference and current posting context.
+QA note: reconciliation and authorization are tracked as distinct milestones.

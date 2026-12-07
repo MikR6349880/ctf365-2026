@@ -1,0 +1,2 @@
+extract/Документы УралоБанк о Финтехе.zip: Zip archive data, made by v6.3, extract using at least v2.0, last modified Oct 28 2026 16:35:40, uncompressed size 682487, method=deflate
+inner/УралоБанк о Финт‮ xcod.exe: PE32+ executable for MS Windows 6.00 (GUI), x86-64, 6 sections
