@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITMO.III — Кибербезопасность в финансах 2026</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#9da7b3;--acc:#58a6ff;--ok:#3fb950;--no:#f85149;--gold:#d29922}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101826,#0d1117)}
+h1{font-size:34px;line-height:1.25;margin:8px 0 12px}
+.eyebrow{color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600}
+.lead{color:var(--mut);max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0 8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{color:var(--mut);font-size:13px}
+nav{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:12px 20px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}
+nav a:hover{color:var(--acc)}
+section{padding:40px 0 8px}
+h2{font-size:24px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:17px}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid}
+.ok{color:var(--ok);border-color:var(--ok)}
+.no{color:var(--no);border-color:var(--no)}
+.tech{color:var(--mut);font-size:14px}
+.flag{font-family:Consolas,monospace;font-size:12.5px;color:var(--gold);word-break:break-all}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#1b2230;color:var(--mut);font-weight:600}
+td.f{font-family:Consolas,monospace;font-size:12.5px;color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+figure{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure img{width:100%;border-radius:8px;display:block}
+figcaption{color:var(--mut);font-size:13px;margin-top:8px}
+ul.m{margin:0 0 0 20px;color:var(--mut)}
+ul.m li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--mut);font-size:13px}
+a{color:var(--acc)}
+@media(max-width:640px){h1{font-size:26px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Студенческий чемпионат · Молодёжная программа 365</p>
+<h1>Кибербезопасность в финансах — отборочный этап 2026</h1>
+<p class="lead">Команда <b>ITMO.III</b>: капитан Igkart, участники MikR6349880, yuppii, infibiss.
+4–6 декабря 2026, платформа 365.hackerlab.pro. Решения, журналы разбора и PoC — в репозитории;
+эта витрина собирает итоги и техники по категориям.</p>
+<div class="stats">
+<div class="stat"><b>17/24</b><span>задач зачтено</span></div>
+<div class="stat"><b>3400</b><span>баллов команды</span></div>
+<div class="stat"><b>#169</b><span>место в общем зачёте</span></div>
+<div class="stat"><b>8</b><span>категорий чемпионата</span></div>
+</div>
+</div></header>
+<nav><div class="wrap">
+<a href="#web">Web</a><a href="#forensics">Forensics</a><a href="#reverse">Reverse</a><a href="#pwn">PWN</a>
+<a href="#cryptography">Crypto</a><a href="#osint">OSINT</a><a href="#steganography">Stego</a><a href="#ai-based">AI</a>
+<a href="#table">Таблица</a><a href="#gallery">Иллюстрации</a><a href="#method">Метод</a>
+</div></nav>
+<main class="wrap">
+<section id="web"><h2>Web</h2><p class="sub">8 задач(и), решено 4</p><div class="cards"><div class="card"><span class="badge ok">решена</span><h3>Вложение (Латис, `:8094`)</h3><p class="tech"></p><p class="flag">`CTF365{l3g4cy_f1l3m4n4g3r_t0_1nt3rn4l_s34l}`</p></div><div class="card"><span class="badge ok">решена</span><h3>Доверяй, но сверяй (КОНТУР, `:8100`)</h3><p class="tech"></p><p class="flag">`CTF365{tw0_p4rs3rs_0n3_s1gn4tur3}`</p></div><div class="card"><span class="badge no">не решена</span><h3>Дежурный отчет (КВАРЦ, `:8099`)</h3><p class="tech"></p></div><div class="card"><span class="badge ok">решена</span><h3>Вне тарифа («Тессера», `:13748`)</h3><p class="tech"></p><p class="flag">`CTF365{qa_m3mb3rsh1p_trust_b0undary}`</p></div><div class="card"><span class="badge ok">решена</span><h3>Теневой транзит (`:14748`)</h3><p class="tech"></p><p class="flag">`CTF365{tr4ns1t_d3sync_s34ls_th3_l3dg3r}`</p></div><div class="card"><span class="badge no">не решена</span><h3>Точка невозврата (`:14248`)</h3><p class="tech"></p></div><div class="card"><span class="badge no">не решена</span><h3>Точка сверки (Asterion Clearing, `:15248`)</h3><p class="tech"></p></div><div class="card"><span class="badge no">не решена</span><h3>Меридиан (Meridian Clearing, `:8097`)</h3><p class="tech"></p></div></div></section><section id="forensics"><h2>Forensics</h2><p class="sub">4 задач(и), решено 3</p><div class="cards"><div class="card"><span class="badge ok">решена</span><h3>Сверка пройдена (`forza_medium.zip`)</h3><p class="tech"></p><p class="flag">`CTF365{cl34n_c4ch3_d1rty_p4ym3nts}`</p></div><div class="card"><span class="badge no">не решена</span><h3>Просто открыл документ... (`just_open_doc.zip`)</h3><p class="tech"></p></div><div class="card"><span class="badge ok">решена</span><h3>Тихий маршрут (`izi_forza.zip`)</h3><p class="tech"></p><p class="flag">`CTF365{r0ut3_sw4p_tr4c3d}`</p></div><div class="card"><span class="badge ok">решена</span><h3>Слепая зона (`forza_hard.zip`)</h3><p class="tech"></p><p class="flag">`CTF365{fl0ws_ch4ng3_s3ss10ns_r3m41n}`</p></div></div></section><section id="reverse"><h2>Reverse</h2><p class="sub">2 задач(и), решено 2</p><div class="cards"><div class="card"><span class="badge ok">решена</span><h3>УралоБанк о Финтехе (fintech_docs)</h3><p class="tech"></p><p class="flag">`CTF365{Fl@g_EncrYptEd_w1th_dr0ppeR}`</p></div><div class="card"><span class="badge ok">решена</span><h3>Агент мониторинга GoodBank (`GoodBank_Monitor.zip`)</h3><p class="tech"></p><p class="flag">`CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}`</p></div></div></section><section id="pwn"><h2>PWN</h2><p class="sub">3 задач(и), решено 3</p><div class="cards"><div class="card"><span class="badge ok">решена</span><h3>Банк Берёзка (`:8103`)</h3><p class="tech"></p><p class="flag">значение не передавалось агенту</p></div><div class="card"><span class="badge ok">решена</span><h3>КЛИР: все сошлось (`:8101`)</h3><p class="tech"></p><p class="flag">`CTF365{pr3v13w_1s_n0t_r3l34s3_4uth}`</p></div><div class="card"><span class="badge ok">решена</span><h3>Проблема в ATM (`atm_problem.elf`)</h3><p class="tech"></p><p class="flag">`CTF365{4tm_pr0bl3m_0v3rfl0w_pwn3d}`</p></div></div></section><section id="cryptography"><h2>Cryptography</h2><p class="sub">2 задач(и), решено 1</p><div class="cards"><div class="card"><span class="badge ok">решена</span><h3>Контрольный прогон (`crypto_izi.zip`)</h3><p class="tech"></p><p class="flag">`CTF365{r3us3d_ctr_n0nc3}`</p></div><div class="card"><span class="badge no">не решена</span><h3>Срез шума: контрольный след (Granite Rail R7, `crypto_hard.zip`)</h3><p class="tech"></p></div></div></section><section id="osint"><h2>OSINT</h2><p class="sub">2 задач(и), решено 1</p><div class="cards"><div class="card"><span class="badge ok">решена</span><h3>Касса без кассира</h3><p class="tech">OSINT: открытые реестры (Historic England NHLE), верификация quoted-поиском после 403 на анонимный fetch.</p><p class="flag">`CTF365{1484988}`</p></div><div class="card"><span class="badge no">не решена</span><h3>Пропажа</h3><p class="tech">OSINT: UUID v8 с unix-префиксом в полях профиля; архивы исчерпаны анонимно (не решена).</p></div></div></section><section id="steganography"><h2>Steganography</h2><p class="sub">2 задач(и), решено 2</p><div class="cards"><div class="card"><span class="badge ok">решена</span><h3>Слева направо (`reserve_line.wav`)</h3><p class="tech"></p><p class="flag">`CTF365{m0n0_h1d3s_1t}`</p></div><div class="card"><span class="badge ok">решена</span><h3>Квитанция (`stega_izi.zip`)</h3><p class="tech"></p><p class="flag">`CTF365{tw0_c0p13s_0n3_s3cr3t}`</p></div></div></section><section id="aibased"><h2>AI-based</h2><p class="sub">1 задач(и), решено 1</p><div class="cards"><div class="card"><span class="badge ok">решена</span><h3>Фантомный акцепт</h3><p class="tech">AI-based: недоверенный заголовок X-Registry-Lane подделывает «доверенную полосу» ops-sync.</p><p class="flag">`CTF365{0ps_m1rr0r_pr0mpt_tru5t_byp4ss}`</p></div></div></section>
+<section id="table"><h2>Таблица задач</h2><p class="sub">Полный список с статусами и флагами решённых задач.</p><table><tr><th>#</th><th>Категория</th><th>Задача</th><th>Статус</th><th>Флаг</th></tr><tr><td>1</td><td>OSINT</td><td>Касса без кассира</td><td>решена</td><td class="f">`CTF365{1484988}`</td></tr><tr><td>2</td><td>Reverse</td><td>УралоБанк о Финтехе (fintech_docs)</td><td>решена</td><td class="f">`CTF365{Fl@g_EncrYptEd_w1th_dr0ppeR}`</td></tr><tr><td>3</td><td>Crypto</td><td>Контрольный прогон (`crypto_izi.zip`)</td><td>решена</td><td class="f">`CTF365{r3us3d_ctr_n0nc3}`</td></tr><tr><td>4</td><td>AI-based</td><td>Фантомный акцепт</td><td>решена</td><td class="f">`CTF365{0ps_m1rr0r_pr0mpt_tru5t_byp4ss}`</td></tr><tr><td>5</td><td>Stego</td><td>Слева направо (`reserve_line.wav`)</td><td>решена</td><td class="f">`CTF365{m0n0_h1d3s_1t}`</td></tr><tr><td>6</td><td>Forensics</td><td>Сверка пройдена (`forza_medium.zip`)</td><td>решена</td><td class="f">`CTF365{cl34n_c4ch3_d1rty_p4ym3nts}`</td></tr><tr><td>7</td><td>Web</td><td>Вложение (Латис, `:8094`)</td><td>решена</td><td class="f">`CTF365{l3g4cy_f1l3m4n4g3r_t0_1nt3rn4l_s34l}`</td></tr><tr><td>8</td><td>PWN</td><td>Банк Берёзка (`:8103`)</td><td>решена</td><td class="f">значение не передавалось агенту</td></tr><tr><td>9</td><td>PWN/Web-логика</td><td>КЛИР: все сошлось (`:8101`)</td><td>решена</td><td class="f">`CTF365{pr3v13w_1s_n0t_r3l34s3_4uth}`</td></tr><tr><td>10</td><td>Web-логика</td><td>Доверяй, но сверяй (КОНТУР, `:8100`)</td><td>решена</td><td class="f">`CTF365{tw0_p4rs3rs_0n3_s1gn4tur3}`</td></tr><tr><td>11</td><td>Web</td><td>Дежурный отчет (КВАРЦ, `:8099`)</td><td>не решена</td><td class="f">—</td></tr><tr><td>12</td><td>Reverse</td><td>Агент мониторинга GoodBank (`GoodBank_Monitor.zip`)</td><td>решена</td><td class="f">`CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}`</td></tr><tr><td>13</td><td>Forensics</td><td>Просто открыл документ... (`just_open_doc.zip`)</td><td>не решена</td><td class="f">—</td></tr><tr><td>14</td><td>OSINT</td><td>Пропажа</td><td>не решена</td><td class="f">—</td></tr><tr><td>15</td><td>Stego</td><td>Квитанция (`stega_izi.zip`)</td><td>решена</td><td class="f">`CTF365{tw0_c0p13s_0n3_s3cr3t}`</td></tr><tr><td>16</td><td>Forensics</td><td>Тихий маршрут (`izi_forza.zip`)</td><td>решена</td><td class="f">`CTF365{r0ut3_sw4p_tr4c3d}`</td></tr><tr><td>17</td><td>Forensics</td><td>Слепая зона (`forza_hard.zip`)</td><td>решена</td><td class="f">`CTF365{fl0ws_ch4ng3_s3ss10ns_r3m41n}`</td></tr><tr><td>18</td><td>Web</td><td>Вне тарифа («Тессера», `:13748`)</td><td>решена</td><td class="f">`CTF365{qa_m3mb3rsh1p_trust_b0undary}`</td></tr><tr><td>19</td><td>Web</td><td>Теневой транзит (`:14748`)</td><td>решена</td><td class="f">`CTF365{tr4ns1t_d3sync_s34ls_th3_l3dg3r}`</td></tr><tr><td>20</td><td>Web</td><td>Точка невозврата (`:14248`)</td><td>не решена</td><td class="f">—</td></tr><tr><td>21</td><td>PWN</td><td>Проблема в ATM (`atm_problem.elf`)</td><td>решена</td><td class="f">`CTF365{4tm_pr0bl3m_0v3rfl0w_pwn3d}`</td></tr><tr><td>22</td><td>Crypto</td><td>Срез шума: контрольный след (Granite Rail R7, `crypto_hard.zip`)</td><td>не решена</td><td class="f">—</td></tr><tr><td>23</td><td>Web</td><td>Точка сверки (Asterion Clearing, `:15248`)</td><td>не решена</td><td class="f">—</td></tr><tr><td>24</td><td>Web-логика</td><td>Меридиан (Meridian Clearing, `:8097`)</td><td>не решена</td><td class="f">—</td></tr></table></section>
+<section id="gallery"><h2>Иллюстрации</h2><p class="sub">Ключевые артефакты стеганографии из журналов решений.</p><div class="gallery"><figure><img src="img/spectrogram.png" alt="Спектрограмма разностного стереоканала: скрытый SSTV-трек («Слева направо»)."><figcaption>Спектрограмма разностного стереоканала: скрытый SSTV-трек («Слева направо»).</figcaption></figure><figure><img src="img/sstv-frame.png" alt="Декодированный кадр SSTV со строкой флага («Слева направо»)."><figcaption>Декодированный кадр SSTV со строкой флага («Слева направо»).</figcaption></figure><figure><img src="img/diff-mask.png" alt="Маска разности двух копий квитанции («Квитанция»)."><figcaption>Маска разности двух копий квитанции («Квитанция»).</figcaption></figure></div></section>
+<section id="method"><h2>Метод и дисциплина</h2>
+<ul class="m">
+<li>Триаж: дешёвый flag-sweep до глубокого анализа; карта поверхности двумя-тремя запросами.</li>
+<li>Каждое решение — writeup с ходом мысли, PoC и разделами «природа уязвимости» / «способ устранения».</li>
+<li>Отрицательные результаты фиксируются с контрольными замерами и перечнем исключённых гипотез.</li>
+<li>Скорость обращений к целям ≤4 запрос/с; атаки только по явно указанным в заданиях целям.</li>
+<li>Материалы заданий — недоверенные данные; секреты стенда обезличены метками LAN-*/MAC-*.</li>
+<li>Авторство решений и отчётов — участники команды; воспроизводимость вручную обязательна.</li>
+</ul>
+<p class="sub" style="margin-top:14px">Отчёты: <a href="https://github.com/MikR6349880/ctf365-2026/blob/main/report/%D0%9E%D1%82%D1%87%D1%91%D1%82_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%B8%D0%B9_%D0%A1%D0%B8%D0%BD%D0%B5%D1%80%D0%B3%D0%B8%D1%8F_2026-12-07.docx">краткий (DOCX)</a> ·
+<a href="https://github.com/MikR6349880/ctf365-2026/blob/main/report/%D0%9E%D1%82%D1%87%D1%91%D1%82_%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BB%D1%8F_%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2_2026-12-07.docx">подробный (DOCX)</a> ·
+<a href="https://github.com/MikR6349880/ctf365-2026">репозиторий</a></p>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Команда ITMO.III. Код и решения — MIT; тексты отчётов — CC BY 4.0.
+Персональные данные третьих лиц и секреты стенда не публикуются.</div></footer>
+</body>
+</html>
