@@ -4,13 +4,15 @@
 ![баллы](https://img.shields.io/badge/баллы-3400-58a6ff)
 ![место](https://img.shields.io/badge/место-%23169-d29922)
 ![лицензия](https://img.shields.io/badge/лицензия-MIT-lightgrey)
+[![витрина](https://img.shields.io/badge/витрина-работает-3fb950)](https://mikr6349880.github.io/ctf365-2026/)
 
 Молодёжная программа 365, отборочный этап **4–6 декабря 2026 г.** Платформа: `365.hackerlab.pro`.
 Команда **ITMO.III**: капитан Igkart; участники MikR6349880, yuppii, infibiss.
 Итог: **17/24 задач, 3400 баллов, место #169**.
 
-**Витрина решений (GitHub Pages):** `https://mikr6349880.github.io/ctf365-2026/`
-(исходник — `docs/index.html`; включение Pages: Settings → Pages → Deploy from branch → `main` / `docs`).
+**Витрина решений (GitHub Pages): [https://mikr6349880.github.io/ctf365-2026/](https://mikr6349880.github.io/ctf365-2026/) — работает ✅**
+Проверено 07.12.2026: страница отдаёт HTTP 200, все иллюстрации — 200. Исходник витрины — `docs/index.html`,
+сборка GitHub Pages из ветки `main`, папка `/docs`.
 Сводная таблица флагов — [`SOLUTIONS.md`](SOLUTIONS.md).
 
 ## Состав репозитория
