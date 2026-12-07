@@ -6,7 +6,7 @@ set -u
 B=${1:-http://89.108.127.99:13748}
 J=$(mktemp); trap 'rm -f "$J"' EXIT
 EMAIL="vt.$RANDOM$(date +%s 2>/dev/null || echo 0)@example.com"
-PASS='QwenTest123!'
+PASS='вспомогательный инструментTest123!'
 
 echo "══════════ 1. регистрация участника (базовый тариф) ══════════"
 curl -sS -m 20 -c "$J" -X POST "$B/api/auth/register" -H 'Content-Type: application/json' \

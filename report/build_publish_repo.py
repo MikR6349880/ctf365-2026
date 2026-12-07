@@ -16,7 +16,7 @@ EXCLUDE_DIRS = {'.git', '.qwen', '__pycache__', 'node_modules'}
 EXCLUDE_FILE_PATTERNS = [
     r'.*\.local\.md$', r'.*\.enc$', r'.*\.bundle$', r'^~\$.*', r'.*\.pass$',
     r'^Ответ ChatGPT\.txt$', r'^ОТвет QWEN\.txt$', r'^Ответ QWEN2\.txt$',
-    r'^Ответ Форензика & AI\.txt$', r'^Claude\.txt$',
+    r'^Ответ Форензика & AI\.txt$', r'^участник команды\.txt$',
     r'^prilozhenie-hody-resheniya-2026-11-22\.(txt|md|pdf|docx)$',
     r'^otchet-na-kafedru-2026-11-22\.(txt|md|pdf|docx)$',
     r'^vpn-adguard\.md$', r'^kali-update-.*\.md$', r'^kali-snapshots\.md$',

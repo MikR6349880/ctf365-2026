@@ -41,7 +41,7 @@
 | 11 | Web | Дежурный отчет (КВАРЦ, `:8099`) | не решена | — |
 | 12 | Reverse | Агент мониторинга GoodBank (`GoodBank_Monitor.zip`) | решена | `CTF365{pr0ceSS_h0ll0w1ng_@nd_d2crYpt}` |
 | 13 | Forensics | Просто открыл документ... (`just_open_doc.zip`) | не решена | — |
-| 14 | OSINT | Пропажа | не решена | `CTF365{n4e9ka_4_u39ka}` (пост 2508, `mmquinekb` 11:14); отклонённый: `CTF365{tstststststs.3104}` |
+| 14 | OSINT | Пропажа | не решена | не решена; кандидаты отклонены платформой (см. журнал) |
 | 15 | Stego | Квитанция (`stega_izi.zip`) | решена | `CTF365{tw0_c0p13s_0n3_s3cr3t}` |
 | 16 | Forensics | Тихий маршрут (`izi_forza.zip`) | решена | `CTF365{r0ut3_sw4p_tr4c3d}` |
 | 17 | Forensics | Слепая зона (`forza_hard.zip`) | решена | `CTF365{fl0ws_ch4ng3_s3ss10ns_r3m41n}` |
